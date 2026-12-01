@@ -1,0 +1,42 @@
+{
+  "name": "campuscore-erp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CampusCore ERP — Complete Production-Oriented College Management ERP System",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:db": "node scripts/verify-schema.mjs",
+    "test:grading": "node scripts/test-grading.mjs",
+    "test:validations": "node scripts/test-validations.mjs",
+    "test:all": "npm run test:db && npm run test:grading && npm run test:validations && npm run build"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "7.0.10",
+    "@supabase/supabase-js": "2.120.0",
+    "@tanstack/react-table": "8.21.3",
+    "clsx": "2.1.1",
+    "exceljs": "4.4.0",
+    "framer-motion": "14.14.0",
+    "html5-qrcode": "2.3.8",
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9",
+    "lucide-react": "1.85.0",
+    "qrcode.react": "4.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.92.0",
+    "react-router-dom": "7.18.7",
+    "recharts": "3.11.3",
+    "tailwind-merge": "3.7.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.0",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.0"
+  }
+}

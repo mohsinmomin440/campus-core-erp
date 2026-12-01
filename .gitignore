@@ -11,6 +11,7 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.vercel
 *.local
 
 # Environment files
@@ -34,3 +35,6 @@ supabase/.temp
 *.njsproj
 *.sln
 *.sw?
+
+.vercel
+.env*

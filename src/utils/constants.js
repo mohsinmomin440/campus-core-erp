@@ -38,8 +38,23 @@ export const DEFAULT_PAGE_SIZE = 15;
 export const FILE_LIMITS = Object.freeze({
   IMAGE_MAX_BYTES: 2 * 1024 * 1024, // 2 MB
   DOCUMENT_MAX_BYTES: 10 * 1024 * 1024, // 10 MB
+  // Safe image types only
   IMAGE_TYPES: ['image/jpeg', 'image/png', 'image/webp'],
+  // Safe document types - excludes potentially dangerous Office formats with macros
+  // For document creation/upload in forms, consider restricting to PDF/images only
   DOCUMENT_TYPES: [
+    'application/pdf',
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+  ],
+  // Legacy Office types - kept for backward compatibility but should be restricted
+  // Office types with macro execution capability:
+  // - application/vnd.ms-powerpoint
+  // - application/vnd.openxmlformats-officedocument.presentationml.presentation (PPTX)
+  // - application/msword (DOC)
+  // - application/vnd.openxmlformats-officedocument.wordprocessingml.document (DOCX)
+  LEGACY_DOCUMENT_TYPES: [
     'application/pdf',
     'image/jpeg',
     'image/png',

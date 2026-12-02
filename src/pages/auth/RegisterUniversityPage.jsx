@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, Building2, CheckCircle2, GraduationCap } from 'lucide-react';
-import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { invokeAdminFunction } from '@/services/studentService';
 import { FormField, Input, Select, Textarea } from '@/components/forms/FormFields';
@@ -19,9 +18,7 @@ const INITIAL_STATE = {
 };
 
 export function RegisterUniversityPage() {
-  const { signIn } = useAuth();
   const toast = useToast();
-  const navigate = useNavigate();
   const [form, setForm] = useState(INITIAL_STATE);
   const [submitting, setSubmitting] = useState(false);
   const [created, setCreated] = useState(null);
@@ -36,9 +33,7 @@ export function RegisterUniversityPage() {
         university_code: form.university_code.trim().toUpperCase(),
       });
       setCreated(res);
-      toast.success(`University ${res.university?.code || form.university_code} registered! Signing you in...`);
-      await signIn(form.admin_email.trim().toLowerCase(), form.admin_password);
-      navigate('/dashboard', { replace: true });
+      toast.success(`University ${res.university?.code || form.university_code} registered. Verify the admin email before signing in.`);
     } catch (err) {
       toast.error(err.message);
     } finally {
@@ -70,6 +65,9 @@ export function RegisterUniversityPage() {
             </h1>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               <strong>{created.university?.name}</strong> ({created.university?.code}) is live with isolated database tenancy, default academic year, grading scale, and admin account.
+            </p>
+            <p className="mt-2 text-xs font-medium text-amber-700 dark:text-amber-300">
+              Check the administrator inbox and verify the email address before the first sign-in.
             </p>
             <Link
               to="/login"

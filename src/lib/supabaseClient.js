@@ -10,9 +10,19 @@ export const isSupabaseConfigured = Boolean(
     !supabaseAnonKey.includes('your-supabase')
 );
 
+// Validate URL format if configured
+const isValidUrl = (url) => {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:';
+  } catch {
+    return false;
+  }
+};
+
 const rawClient = createClient(
-  isSupabaseConfigured ? supabaseUrl : 'https://placeholder.supabase.co',
-  isSupabaseConfigured ? supabaseAnonKey : 'placeholder-anon-key',
+  isSupabaseConfigured && isValidUrl(supabaseUrl) ? supabaseUrl : 'https://placeholder.supabase.co',
+  isSupabaseConfigured && supabaseAnonKey && !supabaseAnonKey.includes('placeholder') ? supabaseAnonKey : 'placeholder-anon-key',
   {
     auth: {
       persistSession: true,
@@ -119,11 +129,11 @@ export function getActiveTenantScope() {
 function injectUniversity(values, uniId) {
   if (Array.isArray(values)) {
     return values.map((row) =>
-      row && typeof row === 'object' ? { university_id: uniId, ...row } : row
+      row && typeof row === 'object' ? { ...row, university_id: uniId } : row
     );
   }
   if (values && typeof values === 'object') {
-    return { university_id: uniId, ...values };
+    return { ...values, university_id: uniId };
   }
   return values;
 }

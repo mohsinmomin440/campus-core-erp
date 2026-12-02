@@ -1,4 +1,8 @@
 import { getActiveTenantScope, supabase } from '@/lib/supabaseClient';
+import { createBaseService } from '@/services/baseService';
+
+// Base CRUD for students table
+const studentBase = createBaseService('students');
 
 export async function invokeAdminFunction(body) {
   const scope = getActiveTenantScope();
@@ -75,7 +79,7 @@ export async function createStudentAccount(values) {
 export async function updateStudent(studentId, profileId, studentUpdates, profileUpdates) {
   if (profileId && profileUpdates) {
     const { error: pErr } = await supabase.from('profiles').update(profileUpdates).eq('id', profileId);
-    if (pErr) throw new Error(pErr.message);
+    if (pErr) throw new Error('Unable to update profile. Please try again.');
   }
   const { data, error } = await supabase
     .from('students')
@@ -83,16 +87,20 @@ export async function updateStudent(studentId, profileId, studentUpdates, profil
     .eq('id', studentId)
     .select()
     .single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error('Unable to update student record. Please try again.');
   return data;
 }
 
 export async function promoteStudent(studentId, nextSemesterId, academicYearId, courseId) {
   const { error } = await supabase
     .from('students')
-    .update({ current_semester_id: nextSemesterId, status: 'promoted' })
+    .update({
+      current_semester_id: nextSemesterId,
+      academic_year_id: academicYearId,
+      status: 'active',
+    })
     .eq('id', studentId);
-  if (error) throw new Error(error.message);
+  if (error) throw new Error('Unable to promote student. Please try again.');
 
   const { error: enrErr } = await supabase.from('enrollments').upsert(
     {
@@ -104,7 +112,7 @@ export async function promoteStudent(studentId, nextSemesterId, academicYearId, 
     },
     { onConflict: 'student_id,semester_id,academic_year_id' }
   );
-  if (enrErr) throw new Error(enrErr.message);
+  if (enrErr) throw new Error('Unable to create enrollment. Please try again.');
 }
 
 export async function deactivateOrDeleteStudent(studentId, profileId, hardSoftDelete = true) {

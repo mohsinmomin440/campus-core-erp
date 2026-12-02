@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
   isSupabaseConfigured,
   rawSupabase,
@@ -22,6 +22,7 @@ export function AuthProvider({ children }) {
   const [roleEntities, setRoleEntities] = useState({ student: null, faculty: null, parent: null });
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState('');
+  const contextLoadSequence = useRef(0);
 
   const clearAuthState = useCallback(() => {
     setActiveTenantScope({ isPlatformSuperAdmin: false, activeUniversityId: null });
@@ -38,6 +39,7 @@ export function AuthProvider({ children }) {
 
   const loadUserContext = useCallback(
     async (authUser) => {
+      const loadSequence = ++contextLoadSequence.current;
       if (!authUser) {
         clearAuthState();
         return;
@@ -55,6 +57,7 @@ export function AuthProvider({ children }) {
 
         if (prof && !prof.is_active) {
           await supabase.auth.signOut();
+          if (loadSequence !== contextLoadSequence.current) return;
           clearAuthState();
           setAuthError('Your account has been deactivated by an administrator.');
           return;
@@ -76,6 +79,7 @@ export function AuthProvider({ children }) {
           uniRow = uData || null;
           if (uniRow && !uniRow.is_active) {
             await supabase.auth.signOut();
+            if (loadSequence !== contextLoadSequence.current) return;
             clearAuthState();
             setAuthError('This university portal is currently suspended. Contact Platform Support.');
             return;
@@ -102,6 +106,8 @@ export function AuthProvider({ children }) {
             : Promise.resolve({ data: null }),
         ]);
 
+        if (loadSequence !== contextLoadSequence.current) return;
+
         setUser(authUser);
         setProfile(prof);
         setRoles(assignedRoles);
@@ -121,6 +127,7 @@ export function AuthProvider({ children }) {
           parent: parRes?.data || null,
         });
       } catch (err) {
+        if (loadSequence !== contextLoadSequence.current) return;
         console.error('Failed loading user context:', err);
         setAuthError(err.message || 'Unable to load user profile and permissions.');
       }
@@ -226,7 +233,10 @@ export function AuthProvider({ children }) {
 
   const isPlatformSuperAdmin = roles.includes(ROLES.SUPER_ADMIN) && !profile?.university_id;
   const activeUniversityId = profile?.university_id || selectedUniversityId || null;
-  setActiveTenantScope({ isPlatformSuperAdmin, activeUniversityId });
+
+  useEffect(() => {
+    setActiveTenantScope({ isPlatformSuperAdmin, activeUniversityId });
+  }, [activeUniversityId, isPlatformSuperAdmin]);
 
   const refreshProfile = useCallback(async () => {
     if (user) await loadUserContext(user);

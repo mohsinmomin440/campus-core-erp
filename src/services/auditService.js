@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabaseClient';
+import { sanitizeErrorMessage } from '@/utils/formatters';
 
 export async function logAuditEvent({
   action,
@@ -18,6 +19,7 @@ export async function logAuditEvent({
       p_status: status,
     });
     if (error) {
+      // Don't expose internal RPC errors to client
       console.warn('Audit log skipped:', error.message);
     }
   } catch (err) {
@@ -47,6 +49,6 @@ export async function fetchAuditLogs({
   }
 
   const { data, count, error } = await query;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load audit logs.'));
   return { data: data || [], count: count || 0 };
 }

@@ -1,6 +1,14 @@
 import { supabase } from '@/lib/supabaseClient';
 import { invokeAdminFunction } from '@/services/studentService';
+import { sanitizeErrorMessage } from '@/utils/formatters';
+import { createBaseService } from '@/services/baseService';
 
+// Base service for standard faculty table CRUD
+const facultyBase = createBaseService('faculty');
+
+/**
+ * Departments keep custom joins in service functions
+ */
 export async function listFaculty({ from = 0, to = 14, search = '', departmentId = '', status = '' } = {}) {
   let q = supabase
     .from('faculty')
@@ -19,19 +27,16 @@ export async function listFaculty({ from = 0, to = 14, search = '', departmentId
   }
 
   const { data, count, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load faculty.'));
   return { data: data || [], count: count || 0 };
 }
 
 export async function listAllFacultyCompact() {
-  const { data, error } = await supabase
-    .from('faculty')
-    .select('id, employee_code, department_id, designation, profile:profiles(id, full_name, email)')
-    .is('deleted_at', null)
-    .eq('employment_status', 'active')
-    .order('employee_code');
-  if (error) throw new Error(error.message);
-  return data || [];
+  return facultyBase.list({
+    filters: { employment_status: 'active' },
+    orderBy: 'employee_code',
+    ascending: true,
+  }).then(r => r.data);
 }
 
 export async function createFacultyAccount(values) {
@@ -57,7 +62,7 @@ export async function createFacultyAccount(values) {
 export async function updateFaculty(facultyId, profileId, facultyUpdates, profileUpdates) {
   if (profileId && profileUpdates) {
     const { error: pErr } = await supabase.from('profiles').update(profileUpdates).eq('id', profileId);
-    if (pErr) throw new Error(pErr.message);
+    if (pErr) throw new Error(sanitizeErrorMessage(pErr, 'Unable to update profile.'));
   }
   const { data, error } = await supabase
     .from('faculty')
@@ -65,6 +70,13 @@ export async function updateFaculty(facultyId, profileId, facultyUpdates, profil
     .eq('id', facultyId)
     .select()
     .single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to save faculty record.'));
   return data;
 }
+
+/**
+ * Standard CRUD wrappers using base service
+ */
+export const getFacultyById = async (id) => facultyBase.getById(id);
+export const saveFaculty = async (payload, id = null) => facultyBase.save(payload, id);
+export const removeFaculty = async (id) => facultyBase.remove(id);

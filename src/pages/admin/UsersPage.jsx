@@ -164,7 +164,7 @@ export function UsersPage() {
     <div className="space-y-6">
       <PageHeader
         title="Users & Role Provisioning"
-        description="Provision administrators, accountants, librarians, HODs, faculty, parents & manage account activation."
+        description="Provision administrators, accountants, HODs, faculty, parents & manage account activation."
         actions={
           <button
             type="button"

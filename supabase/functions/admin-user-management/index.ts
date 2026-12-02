@@ -8,9 +8,55 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-rate-limit-key',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Credentials': 'true',
 };
+
+// Simple in-memory rate limiter for public registration
+// NOTE: This is per-instance. In production, use Redis or a DB-backed store.
+// For the free-tier Cloudflare/Supabase setup, a per-instance limiter is a
+// reasonable first line of defense. A distributed store can be added later.
+const rateLimitStore = new Map();
+const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
+const MAX_PUBLIC_REQUESTS_PER_IP = 5; // Max 5 registrations per IP per minute
+
+function checkRateLimit(clientIp: string): boolean {
+  const now = Date.now();
+  const key = clientIp.replace(/\./g, '_');
+  const entry = rateLimitStore.get(key);
+
+  if (!entry) {
+    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+
+  // Reset if window expired
+  if (now > entry.resetAt) {
+    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+
+  // Check if under limit
+  if (entry.count < MAX_PUBLIC_REQUESTS_PER_IP) {
+    entry.count++;
+    return true;
+  }
+
+  return false;
+}
+
+function sanitizeString(val: string): string {
+  if (!val) return '';
+  // Remove potential XSS vectors - escape all dangerous characters
+  return val
+    .trim()
+    .replace(/[<>]/g, '')  // Remove angle brackets (prevent HTML injection)
+    .replace(/javascript:/gi, '')  // Remove javascript: URI
+    .replace(/on\w+\s*=/gi, '')  // Remove event handlers (onerror, onload, etc.)
+    .replace(/data:text\/html/gi, '')  // Remove data:text/html payloads
+    .replace(/&#\d+;/g, '');  // Remove HTML entity encodings
+}
 
 const VALID_ROLES = new Set([
   'super_admin',
@@ -44,17 +90,27 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // 1. Get payload FIRST
+    const payload = await req.json();
+    const { action } = payload ?? {};
+
+    // 2. Initialize Clients
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
     const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 
     if (!supabaseUrl || !anonKey || !serviceRoleKey) {
-      return jsonResponse({ error: 'Server environment is missing Supabase credentials.' }, 500);
+      return jsonResponse({ error: 'Server environment missing.' }, 500);
     }
-
     const adminClient = createClient(supabaseUrl, serviceRoleKey);
-    const payload = await req.json();
-    const { action } = payload ?? {};
+
+    // 3. Rate limiting (using a simple check - note: not distributed, but better than none)
+    const clientIp = req.headers.get('cf-connecting-ip') || 'unknown';
+    if (action === 'register_university') {
+      if (!checkRateLimit(clientIp)) {
+        return jsonResponse({ error: 'Too many attempts.' }, 429);
+      }
+    }
 
     // ------------------------------------------------------------------------
     // PUBLIC ACTION: Register a New University Portal + Initial University Admin
@@ -72,14 +128,19 @@ Deno.serve(async (req) => {
         admin_password,
       } = payload;
 
-      if (!university_name || !university_code || !university_email || !admin_name || !admin_email || !admin_password) {
+      // Sanitize string inputs
+      const cleanName = sanitizeString(university_name);
+      const cleanCode = sanitizeString(university_code);
+      const cleanAdminName = sanitizeString(admin_name);
+
+      if (!cleanName || !cleanCode || !university_email || !cleanAdminName || !admin_email || !admin_password) {
         return jsonResponse({ error: 'All university and primary administrator fields are required.' }, 400);
       }
       if (String(admin_password).length < 8) {
         return jsonResponse({ error: 'Administrator password must be at least 8 characters.' }, 400);
       }
 
-      const codeUpper = String(university_code).trim().toUpperCase();
+      const codeUpper = cleanCode.trim().toUpperCase();
       const slug = slugify(codeUpper);
 
       const { data: uniRow, error: uniErr } = await adminClient
@@ -112,7 +173,7 @@ Deno.serve(async (req) => {
       const { data: authRes, error: authErr } = await adminClient.auth.admin.createUser({
         email: String(admin_email).trim().toLowerCase(),
         password: admin_password,
-        email_confirm: true,
+        email_confirm: false,
         user_metadata: { full_name: admin_name, phone: university_phone || null },
         app_metadata: { role: 'admin', university_id: uniRow.id },
       });
@@ -123,19 +184,30 @@ Deno.serve(async (req) => {
       }
 
       const adminId = authRes.user.id;
-      await adminClient.from('profiles').upsert({
+      const { error: profileErr } = await adminClient.from('profiles').upsert({
         id: adminId,
-        full_name: admin_name,
+        full_name: cleanAdminName,
         email: String(admin_email).trim().toLowerCase(),
-        phone: university_phone || null,
+        phone: sanitizeString(university_phone) || null,
         university_id: uniRow.id,
-        is_active: true,
+        is_active: false,
       });
+      if (profileErr) {
+        console.error('Profile upsert failed for registered university admin:', profileErr.message);
+        await adminClient.auth.admin.deleteUser(adminId).catch(() => {});
+        await adminClient.from('universities').delete().eq('id', uniRow.id).catch(() => {});
+        return jsonResponse({ error: 'Unable to create administrator profile.' }, 400);
+      }
 
-      await adminClient.from('user_roles').upsert(
+      const { error: roleErr } = await adminClient.from('user_roles').upsert(
         { user_id: adminId, role: 'admin', university_id: uniRow.id, is_primary: true },
         { onConflict: 'user_id,role' }
       );
+      if (roleErr) {
+        await adminClient.auth.admin.deleteUser(adminId);
+        await adminClient.from('universities').delete().eq('id', uniRow.id);
+        return jsonResponse({ error: roleErr.message }, 400);
+      }
 
       return jsonResponse({ university: uniRow, admin_user_id: adminId }, 201);
     }
@@ -296,7 +368,7 @@ Deno.serve(async (req) => {
 
       const userId = created.user.id;
 
-      await adminClient.from('profiles').upsert({
+      const { error: profileErr } = await adminClient.from('profiles').upsert({
         id: userId,
         full_name,
         email: String(email).trim().toLowerCase(),
@@ -304,8 +376,12 @@ Deno.serve(async (req) => {
         university_id: targetUniversityId,
         is_active: true,
       });
+      if (profileErr) {
+        await adminClient.auth.admin.deleteUser(userId);
+        return jsonResponse({ error: profileErr.message }, 400);
+      }
 
-      await adminClient.from('user_roles').upsert(
+      const { error: roleErr } = await adminClient.from('user_roles').upsert(
         {
           user_id: userId,
           role,
@@ -316,10 +392,14 @@ Deno.serve(async (req) => {
         },
         { onConflict: 'user_id,role' }
       );
+      if (roleErr) {
+        await adminClient.auth.admin.deleteUser(userId);
+        return jsonResponse({ error: roleErr.message }, 400);
+      }
 
       if ((role === 'faculty' || role === 'hod') && department_id && targetUniversityId) {
         const empCode = extra.employee_code || `FAC-${Date.now().toString().slice(-6)}`;
-        await adminClient.from('faculty').insert({
+        const { error: facultyErr } = await adminClient.from('faculty').insert({
           university_id: targetUniversityId,
           profile_id: userId,
           employee_code: empCode,
@@ -327,8 +407,12 @@ Deno.serve(async (req) => {
           designation: extra.designation || (role === 'hod' ? 'Head of Department' : 'Assistant Professor'),
           qualification: extra.qualification || null,
         });
+        if (facultyErr) {
+          await adminClient.auth.admin.deleteUser(userId);
+          return jsonResponse({ error: facultyErr.message }, 400);
+        }
       } else if (role === 'student' && extra.department_id && extra.course_id && targetUniversityId) {
-        await adminClient.from('students').insert({
+        const { error: studentErr } = await adminClient.from('students').insert({
           university_id: targetUniversityId,
           profile_id: userId,
           student_code: extra.student_code || `STU-${Date.now().toString().slice(-6)}`,
@@ -341,13 +425,21 @@ Deno.serve(async (req) => {
           section: extra.section || 'A',
           batch: extra.batch || null,
         });
+        if (studentErr) {
+          await adminClient.auth.admin.deleteUser(userId);
+          return jsonResponse({ error: studentErr.message }, 400);
+        }
       } else if (role === 'parent' && targetUniversityId) {
-        await adminClient.from('parents').insert({
+        const { error: parentErr } = await adminClient.from('parents').insert({
           university_id: targetUniversityId,
           profile_id: userId,
           occupation: extra.occupation || null,
           emergency_contact: phone || null,
         });
+        if (parentErr) {
+          await adminClient.auth.admin.deleteUser(userId);
+          return jsonResponse({ error: parentErr.message }, 400);
+        }
       }
 
       await adminClient.from('audit_logs').insert({

@@ -1,1 +1,9 @@
+# SPA routing fallback
 /* /index.html 200
+
+# Security headers (Cloudflare Pages)
+/add-header/Content-Security-Policy/default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://*.supabase.co https://*.vercel.app; connect-src 'self' https://*.supabase.co https://*.vercel.app; font-src 'self' https://fonts.gstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://*.supabase.co;
+/add-header/X-Content-Type-Options/nosniff
+/add-header/X-Frame-Options/DENY
+/add-header/Referrer-Policy/strict-origin-when-cross-origin
+/add-header/Permissions-Policy/accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), fullscreen=(), picture-in-picture=(), sync-xhr=()

@@ -16,15 +16,8 @@ import {
   FileText,
   HelpCircle,
   CalendarClock,
-  Library,
-  Bus,
-  BedDouble,
-  Briefcase,
-  Sparkles,
   Megaphone,
   Bell,
-  MessageSquareWarning,
-  UsersRound,
   BarChart3,
   Settings,
   ShieldCheck,
@@ -40,7 +33,6 @@ export const NAV_SECTIONS = [
     items: [
       { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, roles: ALL },
       { label: 'Universities', path: '/universities', icon: Globe, roles: [ROLES.SUPER_ADMIN], platformOnly: true },
-      { label: 'Parent Portal', path: '/parent-portal', icon: UsersRound, roles: [ROLES.PARENT, ROLES.SUPER_ADMIN, ROLES.ADMIN] },
     ],
   },
   {
@@ -71,30 +63,11 @@ export const NAV_SECTIONS = [
     ],
   },
   {
-    title: 'Learning & Assessments',
-    items: [
-      { label: 'Study Materials (LMS)', path: '/lms', icon: FolderKanban, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
-      { label: 'Assignments', path: '/assignments', icon: FileText, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
-      { label: 'Online Quizzes', path: '/quizzes', icon: HelpCircle, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
-    ],
-  },
-  {
-    title: 'Campus Operations',
-    items: [
-      { label: 'Library', path: '/library', icon: Library, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.LIBRARIAN, ROLES.FACULTY, ROLES.STUDENT] },
-      { label: 'Transport', path: '/transport', icon: Bus, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT, ROLES.PARENT] },
-      { label: 'Hostel', path: '/hostel', icon: BedDouble, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT, ROLES.PARENT] },
-      { label: 'Placements', path: '/placements', icon: Briefcase, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.STUDENT] },
-      { label: 'Events & Certificates', path: '/events', icon: Sparkles, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
-    ],
-  },
-  {
     title: 'Communication & Admin',
     items: [
       { label: 'Notice Board', path: '/notices', icon: Megaphone, roles: ALL },
       { label: 'Notifications', path: '/notifications', icon: Bell, roles: ALL },
-      { label: 'Complaints', path: '/complaints', icon: MessageSquareWarning, roles: ALL },
-      { label: 'Reports & Analytics', path: '/reports', icon: BarChart3, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT, ROLES.LIBRARIAN] },
+      { label: 'Reports & Analytics', path: '/reports', icon: BarChart3, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT] },
       { label: 'Users & Roles', path: '/users', icon: Users, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN] },
       { label: 'System Settings', path: '/settings', icon: Settings, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN] },
       { label: 'Audit Logs & Security', path: '/audit-logs', icon: ShieldCheck, roles: [ROLES.SUPER_ADMIN] },

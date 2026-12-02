@@ -70,6 +70,7 @@ export function AdminDashboard({ isSuperAdmin = false }) {
         feesRes,
         paymentsRes,
         attRes,
+        aggregateRes,
         examRes,
         resultsCount,
         noticesRes,
@@ -91,12 +92,13 @@ export function AdminDashboard({ isSuperAdmin = false }) {
           .select('amount, payment_mode, payment_date, status')
           .eq('status', 'verified')
           .order('payment_date', { ascending: false })
-          .limit(200),
+          .limit(1000),
         supabase
           .from('student_attendance')
           .select('status')
           .order('attendance_date', { ascending: false })
-          .limit(500),
+          .limit(1000),
+        supabase.rpc('get_dashboard_finance_attendance'),
         supabase.from('examinations').select('id, is_published', { count: 'exact' }),
         supabase.from('results').select('id', { count: 'exact', head: true }).eq('is_published', true),
         supabase
@@ -114,15 +116,19 @@ export function AdminDashboard({ isSuperAdmin = false }) {
       ]);
 
       const feeRows = feesRes.data || [];
-      const totalRevenue = (paymentsRes.data || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
+      const aggregate = aggregateRes.data || {};
+      const totalRevenue = Number(aggregate.total_revenue || (paymentsRes.data || []).reduce((acc, p) => acc + Number(p.amount || 0), 0));
       const pendingFees = feeRows.reduce(
         (acc, f) => acc + Math.max(0, Number(f.net_payable || 0) - Number(f.paid_amount || 0)),
         0
       );
 
       const attRows = attRes.data || [];
-      const presentCount = attRows.filter((a) => a.status === 'present' || a.status === 'late').length;
-      const attendanceRate = attRows.length > 0 ? Math.round((presentCount / attRows.length) * 100) : 0;
+      const presentCount = aggregate.present_count == null
+        ? attRows.filter((a) => a.status === 'present' || a.status === 'late').length
+        : Number(aggregate.present_count);
+      const totalAttendance = aggregate.total_attendance == null ? attRows.length : Number(aggregate.total_attendance);
+      const attendanceRate = totalAttendance > 0 ? Math.round((presentCount / totalAttendance) * 100) : 0;
 
       setMetrics({
         students: stuCount.count || 0,

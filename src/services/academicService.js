@@ -1,5 +1,18 @@
 import { supabase } from '@/lib/supabaseClient';
+import { createBaseService } from '@/services/baseService';
+import { sanitizeErrorMessage } from '@/utils/formatters';
 
+// Generic base services for standard CRUD tables
+const departmentsBase = createBaseService('departments');
+const coursesBase = createBaseService('courses');
+const academicYearsBase = createBaseService('academic_years');
+const semestersBase = createBaseService('semesters');
+const subjectsBase = createBaseService('subjects');
+const subjectAllocationsBase = createBaseService('subject_allocations');
+
+/**
+ * Departments (custom joins keep complex queries here)
+ */
 export async function listDepartments({ search = '', includeInactive = false, universityId = '' } = {}) {
   let q = supabase
     .from('departments')
@@ -12,7 +25,7 @@ export async function listDepartments({ search = '', includeInactive = false, un
   if (search) q = q.or(`name.ilike.%${search}%,code.ilike.%${search}%`);
 
   const { data, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load departments.'));
   return data || [];
 }
 
@@ -31,12 +44,12 @@ export async function saveDepartment(payload, id = null) {
       .eq('id', id)
       .select()
       .single();
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to save department.'));
     return data;
   }
 
   const { data, error } = await supabase.from('departments').insert(clean).select().single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create department.'));
   return data;
 }
 
@@ -45,9 +58,12 @@ export async function softDeleteDepartment(id) {
     .from('departments')
     .update({ deleted_at: new Date().toISOString(), is_active: false })
     .eq('id', id);
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to archive department.'));
 }
 
+/**
+ * Courses (custom joins keep complex queries here)
+ */
 export async function listCourses({ departmentId = '', search = '', universityId = '' } = {}) {
   let q = supabase
     .from('courses')
@@ -60,7 +76,7 @@ export async function listCourses({ departmentId = '', search = '', universityId
   if (search) q = q.or(`name.ilike.%${search}%,code.ilike.%${search}%`);
 
   const { data, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load courses.'));
   return data || [];
 }
 
@@ -68,23 +84,21 @@ export async function saveCourse(payload, id = null) {
   const clean = { ...payload, code: payload.code.toUpperCase() };
   if (id) {
     const { data, error } = await supabase.from('courses').update(clean).eq('id', id).select().single();
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to save course.'));
     return data;
   }
   const { data, error } = await supabase.from('courses').insert(clean).select().single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create course.'));
   return data;
 }
 
+/**
+ * Academic Years (base service handles CRUD)
+ */
 export async function listAcademicYears({ universityId = '' } = {}) {
-  let q = supabase
-    .from('academic_years')
-    .select('*')
-    .order('start_date', { ascending: false });
-  if (universityId) q = q.eq('university_id', universityId);
-  const { data, error } = await q;
-  if (error) throw new Error(error.message);
-  return data || [];
+  return academicYearsBase.list({
+    filters: universityId ? { university_id: universityId } : {},
+  }).then(r => r.data);
 }
 
 export async function createAcademicYear(payload) {
@@ -92,16 +106,19 @@ export async function createAcademicYear(payload) {
     await supabase.from('academic_years').update({ is_current: false }).eq('is_current', true);
   }
   const { data, error } = await supabase.from('academic_years').insert(payload).select().single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create academic year.'));
   return data;
 }
 
 export async function setCurrentAcademicYear(id) {
   await supabase.from('academic_years').update({ is_current: false }).eq('is_current', true);
   const { error } = await supabase.from('academic_years').update({ is_current: true }).eq('id', id);
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to set current academic year.'));
 }
 
+/**
+ * Semesters (base service handles CRUD)
+ */
 export async function listSemesters({ courseId = '', academicYearId = '' } = {}) {
   let q = supabase
     .from('semesters')
@@ -112,7 +129,7 @@ export async function listSemesters({ courseId = '', academicYearId = '' } = {})
   if (academicYearId) q = q.eq('academic_year_id', academicYearId);
 
   const { data, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load semesters.'));
   return data || [];
 }
 
@@ -123,10 +140,13 @@ export async function createSemester(payload) {
     end_date: payload.end_date || null,
   };
   const { data, error } = await supabase.from('semesters').insert(clean).select().single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create semester.'));
   return data;
 }
 
+/**
+ * Subjects (base service handles CRUD)
+ */
 export async function listSubjects({ courseId = '', departmentId = '' } = {}) {
   let q = supabase
     .from('subjects')
@@ -136,7 +156,7 @@ export async function listSubjects({ courseId = '', departmentId = '' } = {}) {
   if (courseId) q = q.eq('course_id', courseId);
   if (departmentId) q = q.eq('department_id', departmentId);
   const { data, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load subjects.'));
   return data || [];
 }
 
@@ -146,10 +166,13 @@ export async function createSubject(payload) {
     .insert({ ...payload, code: payload.code.toUpperCase() })
     .select()
     .single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create subject.'));
   return data;
 }
 
+/**
+ * Subject Allocations (base service handles CRUD)
+ */
 export async function listSubjectAllocations({ facultyId = '', semesterId = '' } = {}) {
   let q = supabase
     .from('subject_allocations')
@@ -160,17 +183,14 @@ export async function listSubjectAllocations({ facultyId = '', semesterId = '' }
   if (facultyId) q = q.eq('faculty_id', facultyId);
   if (semesterId) q = q.eq('semester_id', semesterId);
   const { data, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load subject allocations.'));
   return data || [];
 }
 
 export async function createSubjectAllocation(payload) {
-  const { data, error } = await supabase.from('subject_allocations').insert(payload).select().single();
-  if (error) throw new Error(error.message);
-  return data;
+  return subjectAllocationsBase.save(payload);
 }
 
 export async function deleteSubjectAllocation(id) {
-  const { error } = await supabase.from('subject_allocations').delete().eq('id', id);
-  if (error) throw new Error(error.message);
+  return subjectAllocationsBase.remove(id);
 }

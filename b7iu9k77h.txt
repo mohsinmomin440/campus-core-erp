@@ -1,0 +1,2443 @@
+diff --git a/index.html b/index.html
+index a34c9c9..67923aa 100644
+--- a/index.html
++++ b/index.html
+@@ -3,11 +3,61 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++    <title>CampusCore ERP — Multi-University College Management System</title>
+     <meta
+       name="description"
+-      content="CampusCore ERP — Enterprise College Management System for Administration, Academics, Attendance, Examinations, Fees, Library, Transport, Hostel, Placements, and Parent Portal."
++      content="CampusCore ERP is a multi-university College Management System for Admissions, Academics, Attendance, Examinations, Results, Fees, Scholarships, Timetable, and Institutional Analytics."
+     />
+-    <title>CampusCore ERP — College Management System</title>
++    <meta
++      name="keywords"
++      content="CampusCore ERP, College Management System, University ERP, Student Information System, Online Admissions, Attendance Management, Examination Results, Fee Management, Scholarship Portal"
++    />
++    <meta name="author" content="CampusCore ERP" />
++    <meta name="robots" content="index, follow" />
++    <meta name="theme-color" content="#4f46e5" />
++    <link rel="canonical" href="https://campuscore-erp-peach.vercel.app/" />
++
++    <!-- Icons & Web Manifest -->
++    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
++    <link rel="apple-touch-icon" href="/logo.svg" />
++    <link rel="manifest" href="/site.webmanifest" />
++
++    <!-- Open Graph / Social Sharing -->
++    <meta property="og:type" content="website" />
++    <meta property="og:site_name" content="CampusCore ERP" />
++    <meta property="og:title" content="CampusCore ERP — Multi-University College Management System" />
++    <meta
++      property="og:description"
++      content="Unified College & University ERP for Admissions, Academics, QR & Faculty Attendance, Examinations, Results, Fees, Scholarships, and Analytics."
++    />
++    <meta property="og:url" content="https://campuscore-erp-peach.vercel.app/" />
++    <meta property="og:image" content="https://campuscore-erp-peach.vercel.app/logo.svg" />
++    <meta property="og:locale" content="en_US" />
++
++    <!-- Twitter Card -->
++    <meta name="twitter:card" content="summary" />
++    <meta name="twitter:title" content="CampusCore ERP — Multi-University College Management System" />
++    <meta
++      name="twitter:description"
++      content="Unified College & University ERP for Admissions, Academics, Attendance, Examinations, Results, Fees, Scholarships, and Analytics."
++    />
++    <meta name="twitter:image" content="https://campuscore-erp-peach.vercel.app/logo.svg" />
++
++    <!-- Structured Data (JSON-LD) -->
++    <script type="application/ld+json">
++      {
++        "@context": "https://schema.org",
++        "@type": "SoftwareApplication",
++        "name": "CampusCore ERP",
++        "applicationCategory": "EducationalApplication",
++        "operatingSystem": "Web",
++        "description": "Multi-university College Management System for Admissions, Academics, Attendance, Examinations, Results, Fees, Scholarships, Timetable, and Analytics.",
++        "url": "https://campuscore-erp-peach.vercel.app/",
++        "image": "https://campuscore-erp-peach.vercel.app/logo.svg"
++      }
++    </script>
++
++    <!-- Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com" />
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+     <link
+diff --git a/package-lock.json b/package-lock.json
+index 557da7a..a066f04 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -30,6 +30,7 @@
+       "devDependencies": {
+         "@tailwindcss/vite": "4.3.5",
+         "@vitejs/plugin-react": "6.3.0",
++        "esbuild": "^0.28.2",
+         "tailwindcss": "4.3.5",
+         "vite": "8.4.0"
+       }
+@@ -43,6 +44,448 @@
+         "node": ">=6.9.0"
+       }
+     },
++    "node_modules/@esbuild/aix-ppc64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz",
++      "integrity": "sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==",
++      "cpu": [
++        "ppc64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "aix"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/android-arm": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz",
++      "integrity": "sha512-kXXoiPVVGQcnIYGOeaovwOURpniDBpSq4A03qkQ+BMQqtGG6HYap3xne9C1O1yo4TR3qxlCX5IqqmX6fFo2Lqg==",
++      "cpu": [
++        "arm"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/android-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz",
++      "integrity": "sha512-5YfKeeI8qWfBZIX+u2xZC3Zlb3Os/gLS2sbEKM+I4ZOcsWmHS2WLysCcQZDAFRslDUU5Oiq44gf6PYN1vGwG5A==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/android-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz",
++      "integrity": "sha512-O387ite7SzUyCcy3JQX4P4bLtEA7bLLkx+esve5JHnyYfNTxcVpXZo9jhdB0lTKN44gztELTdU7nS8Nr16Fs1Q==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "android"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/darwin-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz",
++      "integrity": "sha512-n4KqkOQrraxHJcgjM1RvwbigfQKIKJVpM7xp+KsxiyUSrRdIXnt73VhrPAx0fV44hgfmIVKjxMN9J1t5jySVkw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/darwin-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz",
++      "integrity": "sha512-uq6suIWYP37qzGddBKPw5QEQPi6HiLGsO7UmkpfyaYNQ3D+rN6w6WfwH+nuqcGXWvawGwxOEroO4YGnFh95azw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "darwin"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/freebsd-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz",
++      "integrity": "sha512-n+I0BTSRIoy+d6RPKnEVwql5UwBJolytvY4mAOIEJorKlqgPII8ix6slVVrfZ5Tnj7glIZvloylbB/EJPMWEXw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/freebsd-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz",
++      "integrity": "sha512-78XJTJkvPs0kz2w61301PJjXl4g7q3JqiYMZ/M/yVI73EHBrCRTgkhu9oqG7vPqq+a/yadEW8aD+agKlk5xrmg==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "freebsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-arm": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz",
++      "integrity": "sha512-XlDnu2q5yoqems+xay6wSAcg9DDD7K9RLKZEBOMZm3ckNpJBvOX20tSfby8KfrrhINDyv9V2YVZKY/SpoGJI8w==",
++      "cpu": [
++        "arm"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz",
++      "integrity": "sha512-pW4AC0P3it8c7do9MVM4p51FzHzdM/TZrerurgRcHJ2WTa1VQ1CIq18xncfpBJw4ojkiZZrKW2yIBWBP92j6Ug==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-ia32": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz",
++      "integrity": "sha512-CYbnj78HsIeA+DhgUKgFCfvNsTHFhMMrinUrMZpDXJXKN8T3XViTZ/+wtHeVxEWY8ewSzTFN+nRmSwO2tZaLUQ==",
++      "cpu": [
++        "ia32"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-loong64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz",
++      "integrity": "sha512-buwkd8nsph4R+ajRvw0qM5Hja/TXQow3ptzWO2EbG/cqcIkHloRrdlBtQlshyYGTNFvfkfJ5tpPLVkY4DtsPfQ==",
++      "cpu": [
++        "loong64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-mips64el": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz",
++      "integrity": "sha512-ZVykbDyk7519VwiNb9Lcj9m8XM6v5V9uKPvrEMkkEedVewf+0itkhahp4HDpgERXhwLRpWFypsGbG/J8s0QjJA==",
++      "cpu": [
++        "mips64el"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-ppc64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz",
++      "integrity": "sha512-CAXl+Dtd9UUuJd8pKKdwh6MLm3MUMiqMPmhZ3tTSXPqfyQ3vDl6R5hZdZ/kYojK4ofXtdfSv1tFq8XzWx3heNQ==",
++      "cpu": [
++        "ppc64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-riscv64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz",
++      "integrity": "sha512-GeXCej4IQtU1B+QlDV8W/RRvbzI3O/Stss+/bCXv4lZls5WGRtu2a+3JkA3i4qIUlMXpcHebWpF8AkJhATowuA==",
++      "cpu": [
++        "riscv64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-s390x": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz",
++      "integrity": "sha512-3H1weTYZPxt/WOhByszQZybS9w5lKzUn1FDMsgEChbHWQwHYQQRfBxgCcZvPhjHfKyJjIievvMmEUawJrdY9Dg==",
++      "cpu": [
++        "s390x"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/linux-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
++      "integrity": "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "linux"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/netbsd-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz",
++      "integrity": "sha512-sSATRjPeDBg3pdgHoQfoYBob11Kk1FGa9lui5RIHZCoCkJa9QKlvl3/vKz2usCmYYjs7ymJR/2Nnsqe+Hjt5nw==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "netbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/netbsd-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz",
++      "integrity": "sha512-lqnzCV+mM0gIADaKihiCg6ifgfU2L3h5E33rNQBN1Y4MaVGnzryzmvvf7UHxprpQdE8hpqLolJ9Rl+SkIRDpyw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "netbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/openbsd-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz",
++      "integrity": "sha512-AL2qJILH7lNjrDmCQDvdxMfAUIv8KMNZOvrwAQ8i8//ntL9FflhOyMJ8OZSMBb8/AWXe3/5v5S20y3zCoZWKoQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "openbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/openbsd-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz",
++      "integrity": "sha512-QtiuPytchRyC4rwUKhexJdQKvDuZ6hWloi3igqPQNUJCS1/v9EiO3UTOXR6A3FoMo4fnAKbWJdqaIwhOzh8qEw==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "openbsd"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/openharmony-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz",
++      "integrity": "sha512-WkhYDmpTjLvGlScA1rwjRUmhl4k8oXR3cIbtqWmELgU/dFeHHlEllxDvdWcNJV9rbzCexB5vz8gtNewWLgCT7Q==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "openharmony"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/sunos-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz",
++      "integrity": "sha512-GPMSkTOtMnv2U2F8gxe4Io6qmVs+YKyp832Etqqxr0hFngmXQ3rzwytelm3GIn7T4VviRUlf3sOgBOiTdvaf7g==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "sunos"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/win32-arm64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz",
++      "integrity": "sha512-PIhhEkE9uPBleRBrQEJpUn7MBnibZzbGzYWPmY3x+YoVg/95zbjB4CxPPOQ8l5tYYM4mMaCthF8/1DIfBQQyWQ==",
++      "cpu": [
++        "arm64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/win32-ia32": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz",
++      "integrity": "sha512-YmJbfTlvU7Sdn9BB+4PRES4oB6pxgS37MAONj+hBr/cpXS1aBPKXxNnDbu+QCWPj0o9dgyxeq79g6c5P8KeuYA==",
++      "cpu": [
++        "ia32"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
++    "node_modules/@esbuild/win32-x64": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
++      "integrity": "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g==",
++      "cpu": [
++        "x64"
++      ],
++      "dev": true,
++      "license": "MIT",
++      "optional": true,
++      "os": [
++        "win32"
++      ],
++      "engines": {
++        "node": ">=18"
++      }
++    },
+     "node_modules/@fast-csv/format": {
+       "version": "4.3.5",
+       "resolved": "https://registry.npmjs.org/@fast-csv/format/-/format-4.3.5.tgz",
+@@ -1127,16 +1570,6 @@
+       "integrity": "sha512-Ps3T8E8dZDam6fUyNiMkekK3XUsaUEik+idO9/YjPtfj2qruF8tFBXS7XhtE4iIXBLxhmLjP3SXpLhVf21I9Lw==",
+       "license": "MIT"
+     },
+-    "node_modules/@types/node": {
+-      "version": "26.6.11",
+-      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.11.tgz",
+-      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
+-      "extraneous": true,
+-      "license": "MIT",
+-      "dependencies": {
+-        "undici-types": "~8.9.0"
+-      }
+-    },
+     "node_modules/@types/pako": {
+       "version": "2.0.4",
+       "resolved": "https://registry.npmjs.org/@types/pako/-/pako-2.0.4.tgz",
+@@ -2131,6 +2564,48 @@
+         "tests/browser-compat"
+       ]
+     },
++    "node_modules/esbuild": {
++      "version": "0.28.2",
++      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
++      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
++      "dev": true,
++      "hasInstallScript": true,
++      "license": "MIT",
++      "bin": {
++        "esbuild": "bin/esbuild"
++      },
++      "engines": {
++        "node": ">=18"
++      },
++      "optionalDependencies": {
++        "@esbuild/aix-ppc64": "0.28.2",
++        "@esbuild/android-arm": "0.28.2",
++        "@esbuild/android-arm64": "0.28.2",
++        "@esbuild/android-x64": "0.28.2",
++        "@esbuild/darwin-arm64": "0.28.2",
++        "@esbuild/darwin-x64": "0.28.2",
++        "@esbuild/freebsd-arm64": "0.28.2",
++        "@esbuild/freebsd-x64": "0.28.2",
++        "@esbuild/linux-arm": "0.28.2",
++        "@esbuild/linux-arm64": "0.28.2",
++        "@esbuild/linux-ia32": "0.28.2",
++        "@esbuild/linux-loong64": "0.28.2",
++        "@esbuild/linux-mips64el": "0.28.2",
++        "@esbuild/linux-ppc64": "0.28.2",
++        "@esbuild/linux-riscv64": "0.28.2",
++        "@esbuild/linux-s390x": "0.28.2",
++        "@esbuild/linux-x64": "0.28.2",
++        "@esbuild/netbsd-arm64": "0.28.2",
++        "@esbuild/netbsd-x64": "0.28.2",
++        "@esbuild/openbsd-arm64": "0.28.2",
++        "@esbuild/openbsd-x64": "0.28.2",
++        "@esbuild/openharmony-arm64": "0.28.2",
++        "@esbuild/sunos-x64": "0.28.2",
++        "@esbuild/win32-arm64": "0.28.2",
++        "@esbuild/win32-ia32": "0.28.2",
++        "@esbuild/win32-x64": "0.28.2"
++      }
++    },
+     "node_modules/eventemitter3": {
+       "version": "5.0.4",
+       "resolved": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz",
+@@ -4675,13 +5150,6 @@
+         "url": "https://github.com/sponsors/ljharb"
+       }
+     },
+-    "node_modules/undici-types": {
+-      "version": "8.9.0",
+-      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
+-      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
+-      "extraneous": true,
+-      "license": "MIT"
+-    },
+     "node_modules/unzipper": {
+       "version": "0.10.14",
+       "resolved": "https://registry.npmjs.org/unzipper/-/unzipper-0.10.14.tgz",
+diff --git a/package.json b/package.json
+index 50312d0..39485c7 100644
+--- a/package.json
++++ b/package.json
+@@ -36,6 +36,7 @@
+   "devDependencies": {
+     "@tailwindcss/vite": "4.3.5",
+     "@vitejs/plugin-react": "6.3.0",
++    "esbuild": "^0.28.2",
+     "tailwindcss": "4.3.5",
+     "vite": "8.4.0"
+   }
+diff --git a/public/_redirects b/public/_redirects
+index 7797f7c..a511c14 100644
+--- a/public/_redirects
++++ b/public/_redirects
+@@ -1 +1,9 @@
++# SPA routing fallback
+ /* /index.html 200
++
++# Security headers (Cloudflare Pages)
++/add-header/Content-Security-Policy/default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://*.supabase.co https://*.vercel.app; connect-src 'self' https://*.supabase.co https://*.vercel.app; font-src 'self' https://fonts.gstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://*.supabase.co;
++/add-header/X-Content-Type-Options/nosniff
++/add-header/X-Frame-Options/DENY
++/add-header/Referrer-Policy/strict-origin-when-cross-origin
++/add-header/Permissions-Policy/accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), fullscreen=(), picture-in-picture=(), sync-xhr=()
+diff --git a/scripts/verify-schema.mjs b/scripts/verify-schema.mjs
+index ed54ea8..0712e7d 100644
+--- a/scripts/verify-schema.mjs
++++ b/scripts/verify-schema.mjs
+@@ -73,18 +73,22 @@ const srcFiles = walkJs(SRC_DIR);
+ const leakedServiceKey = srcFiles.filter((f) => /service_role/i.test(fs.readFileSync(f, 'utf8')));
+ check(leakedServiceKey.length === 0, 'Zero service_role key references in frontend src/');
+ 
+-// 5. Check all 28 module routes exist in App.jsx
++// 5. Check core routes exist and removed modules are no longer routed
+ const appJsx = fs.readFileSync(path.join(SRC_DIR, 'App.jsx'), 'utf8');
+ const requiredRoutes = [
+   '/universities', '/register-university', '/dashboard', '/students', '/faculty', '/departments', '/courses', '/admissions',
+   '/apply', '/attendance', '/faculty-attendance', '/examinations', '/results',
+-  '/fees', '/scholarships', '/lms', '/assignments', '/quizzes', '/timetable',
+-  '/library', '/transport', '/hostel', '/placements', '/events', '/notices',
+-  '/notifications', '/complaints', '/parent-portal', '/reports', '/settings',
++  '/fees', '/scholarships', '/timetable', '/notices', '/notifications', '/reports', '/settings',
+   '/audit-logs', '/users',
+ ];
+ const missingRoutes = requiredRoutes.filter((r) => !appJsx.includes(`path="${r}"`));
+-check(missingRoutes.length === 0, `All ${requiredRoutes.length} ERP routes wired in App.jsx (missing: ${missingRoutes.join(', ') || 'none'})`);
++check(missingRoutes.length === 0, `All ${requiredRoutes.length} core routes wired in App.jsx (missing: ${missingRoutes.join(', ') || 'none'})`);
++const removedRoutes = [
++  '/placements', '/events', '/hostel', '/transport', '/library',
++  '/lms', '/assignments', '/quizzes', '/parent-portal', '/complaints',
++];
++const activeRemovedRoutes = removedRoutes.filter((r) => appJsx.includes(`path="${r}"`));
++check(activeRemovedRoutes.length === 0, `Removed module routes are unavailable (found: ${activeRemovedRoutes.join(', ') || 'none'})`);
+ 
+ // 6. Check Cloudflare SPA fallback file exists
+ check(fs.existsSync(path.join(ROOT, 'public', '_redirects')), 'Cloudflare Pages SPA fallback public/_redirects exists');
+diff --git a/src/App.jsx b/src/App.jsx
+index 53d3f43..1176021 100644
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -25,19 +25,9 @@ const ExaminationsPage = lazy(() => import('@/pages/examinations/ExaminationsPag
+ const ResultsPage = lazy(() => import('@/pages/results/ResultsPage').then((m) => ({ default: m.ResultsPage })));
+ const FeesPage = lazy(() => import('@/pages/fees/FeesPage').then((m) => ({ default: m.FeesPage })));
+ const ScholarshipsPage = lazy(() => import('@/pages/scholarships/ScholarshipsPage').then((m) => ({ default: m.ScholarshipsPage })));
+-const LmsPage = lazy(() => import('@/pages/lms/LmsPage').then((m) => ({ default: m.LmsPage })));
+-const AssignmentsPage = lazy(() => import('@/pages/assignments/AssignmentsPage').then((m) => ({ default: m.AssignmentsPage })));
+-const QuizzesPage = lazy(() => import('@/pages/quizzes/QuizzesPage').then((m) => ({ default: m.QuizzesPage })));
+ const TimetablePage = lazy(() => import('@/pages/timetable/TimetablePage').then((m) => ({ default: m.TimetablePage })));
+-const LibraryPage = lazy(() => import('@/pages/library/LibraryPage').then((m) => ({ default: m.LibraryPage })));
+-const TransportPage = lazy(() => import('@/pages/transport/TransportPage').then((m) => ({ default: m.TransportPage })));
+-const HostelPage = lazy(() => import('@/pages/hostel/HostelPage').then((m) => ({ default: m.HostelPage })));
+-const PlacementsPage = lazy(() => import('@/pages/placements/PlacementsPage').then((m) => ({ default: m.PlacementsPage })));
+-const EventsPage = lazy(() => import('@/pages/events/EventsPage').then((m) => ({ default: m.EventsPage })));
+ const NoticesPage = lazy(() => import('@/pages/notices/NoticesPage').then((m) => ({ default: m.NoticesPage })));
+ const NotificationsPage = lazy(() => import('@/pages/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
+-const ComplaintsPage = lazy(() => import('@/pages/complaints/ComplaintsPage').then((m) => ({ default: m.ComplaintsPage })));
+-const ParentPortalPage = lazy(() => import('@/pages/parent/ParentPortalPage').then((m) => ({ default: m.ParentPortalPage })));
+ const ReportsPage = lazy(() => import('@/pages/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })));
+ const SettingsPage = lazy(() => import('@/pages/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+ const AuditLogsPage = lazy(() => import('@/pages/audit/AuditLogsPage').then((m) => ({ default: m.AuditLogsPage })));
+@@ -63,7 +53,6 @@ export function App() {
+               <Route path="/profile" element={<ProfilePage />} />
+               <Route path="/notices" element={<NoticesPage />} />
+               <Route path="/notifications" element={<NotificationsPage />} />
+-              <Route path="/complaints" element={<ComplaintsPage />} />
+             </Route>
+ 
+             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.ACCOUNTANT]} />}>
+@@ -92,35 +81,17 @@ export function App() {
+ 
+             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT]} />}>
+               <Route path="/examinations" element={<ExaminationsPage />} />
+-              <Route path="/lms" element={<LmsPage />} />
+-              <Route path="/assignments" element={<AssignmentsPage />} />
+-              <Route path="/quizzes" element={<QuizzesPage />} />
+-              <Route path="/events" element={<EventsPage />} />
+             </Route>
+ 
+             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT, ROLES.PARENT]} />}>
+               <Route path="/fees" element={<FeesPage />} />
+-              <Route path="/transport" element={<TransportPage />} />
+-              <Route path="/hostel" element={<HostelPage />} />
+             </Route>
+ 
+             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT]} />}>
+               <Route path="/scholarships" element={<ScholarshipsPage />} />
+             </Route>
+ 
+-            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.LIBRARIAN, ROLES.FACULTY, ROLES.STUDENT]} />}>
+-              <Route path="/library" element={<LibraryPage />} />
+-            </Route>
+-
+-            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.STUDENT]} />}>
+-              <Route path="/placements" element={<PlacementsPage />} />
+-            </Route>
+-
+-            <Route element={<RoleRoute allowedRoles={[ROLES.PARENT, ROLES.SUPER_ADMIN, ROLES.ADMIN]} />}>
+-              <Route path="/parent-portal" element={<ParentPortalPage />} />
+-            </Route>
+-
+-            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT, ROLES.LIBRARIAN]} />}>
++            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT]} />}>
+               <Route path="/reports" element={<ReportsPage />} />
+             </Route>
+ 
+diff --git a/src/contexts/AuthContext.jsx b/src/contexts/AuthContext.jsx
+index bfb560d..a5bc248 100644
+--- a/src/contexts/AuthContext.jsx
++++ b/src/contexts/AuthContext.jsx
+@@ -1,4 +1,4 @@
+-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
++import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+ import {
+   isSupabaseConfigured,
+   rawSupabase,
+@@ -22,6 +22,7 @@ export function AuthProvider({ children }) {
+   const [roleEntities, setRoleEntities] = useState({ student: null, faculty: null, parent: null });
+   const [loading, setLoading] = useState(true);
+   const [authError, setAuthError] = useState('');
++  const contextLoadSequence = useRef(0);
+ 
+   const clearAuthState = useCallback(() => {
+     setActiveTenantScope({ isPlatformSuperAdmin: false, activeUniversityId: null });
+@@ -38,6 +39,7 @@ export function AuthProvider({ children }) {
+ 
+   const loadUserContext = useCallback(
+     async (authUser) => {
++      const loadSequence = ++contextLoadSequence.current;
+       if (!authUser) {
+         clearAuthState();
+         return;
+@@ -55,6 +57,7 @@ export function AuthProvider({ children }) {
+ 
+         if (prof && !prof.is_active) {
+           await supabase.auth.signOut();
++          if (loadSequence !== contextLoadSequence.current) return;
+           clearAuthState();
+           setAuthError('Your account has been deactivated by an administrator.');
+           return;
+@@ -76,6 +79,7 @@ export function AuthProvider({ children }) {
+           uniRow = uData || null;
+           if (uniRow && !uniRow.is_active) {
+             await supabase.auth.signOut();
++            if (loadSequence !== contextLoadSequence.current) return;
+             clearAuthState();
+             setAuthError('This university portal is currently suspended. Contact Platform Support.');
+             return;
+@@ -102,6 +106,8 @@ export function AuthProvider({ children }) {
+             : Promise.resolve({ data: null }),
+         ]);
+ 
++        if (loadSequence !== contextLoadSequence.current) return;
++
+         setUser(authUser);
+         setProfile(prof);
+         setRoles(assignedRoles);
+@@ -121,6 +127,7 @@ export function AuthProvider({ children }) {
+           parent: parRes?.data || null,
+         });
+       } catch (err) {
++        if (loadSequence !== contextLoadSequence.current) return;
+         console.error('Failed loading user context:', err);
+         setAuthError(err.message || 'Unable to load user profile and permissions.');
+       }
+@@ -226,7 +233,10 @@ export function AuthProvider({ children }) {
+ 
+   const isPlatformSuperAdmin = roles.includes(ROLES.SUPER_ADMIN) && !profile?.university_id;
+   const activeUniversityId = profile?.university_id || selectedUniversityId || null;
+-  setActiveTenantScope({ isPlatformSuperAdmin, activeUniversityId });
++
++  useEffect(() => {
++    setActiveTenantScope({ isPlatformSuperAdmin, activeUniversityId });
++  }, [activeUniversityId, isPlatformSuperAdmin]);
+ 
+   const refreshProfile = useCallback(async () => {
+     if (user) await loadUserContext(user);
+diff --git a/src/lib/supabaseClient.js b/src/lib/supabaseClient.js
+index 03b924b..d638c16 100644
+--- a/src/lib/supabaseClient.js
++++ b/src/lib/supabaseClient.js
+@@ -10,9 +10,19 @@ export const isSupabaseConfigured = Boolean(
+     !supabaseAnonKey.includes('your-supabase')
+ );
+ 
++// Validate URL format if configured
++const isValidUrl = (url) => {
++  try {
++    const parsed = new URL(url);
++    return parsed.protocol === 'https:';
++  } catch {
++    return false;
++  }
++};
++
+ const rawClient = createClient(
+-  isSupabaseConfigured ? supabaseUrl : 'https://placeholder.supabase.co',
+-  isSupabaseConfigured ? supabaseAnonKey : 'placeholder-anon-key',
++  isSupabaseConfigured && isValidUrl(supabaseUrl) ? supabaseUrl : 'https://placeholder.supabase.co',
++  isSupabaseConfigured && supabaseAnonKey && !supabaseAnonKey.includes('placeholder') ? supabaseAnonKey : 'placeholder-anon-key',
+   {
+     auth: {
+       persistSession: true,
+@@ -119,11 +129,11 @@ export function getActiveTenantScope() {
+ function injectUniversity(values, uniId) {
+   if (Array.isArray(values)) {
+     return values.map((row) =>
+-      row && typeof row === 'object' ? { university_id: uniId, ...row } : row
++      row && typeof row === 'object' ? { ...row, university_id: uniId } : row
+     );
+   }
+   if (values && typeof values === 'object') {
+-    return { university_id: uniId, ...values };
++    return { ...values, university_id: uniId };
+   }
+   return values;
+ }
+diff --git a/src/pages/admin/UsersPage.jsx b/src/pages/admin/UsersPage.jsx
+index de8f96f..8f680c2 100644
+--- a/src/pages/admin/UsersPage.jsx
++++ b/src/pages/admin/UsersPage.jsx
+@@ -164,7 +164,7 @@ export function UsersPage() {
+     <div className="space-y-6">
+       <PageHeader
+         title="Users & Role Provisioning"
+-        description="Provision administrators, accountants, librarians, HODs, faculty, parents & manage account activation."
++        description="Provision administrators, accountants, HODs, faculty, parents & manage account activation."
+         actions={
+           <button
+             type="button"
+diff --git a/src/pages/admissions/PublicAdmissionPage.jsx b/src/pages/admissions/PublicAdmissionPage.jsx
+index 8eb0346..3d1bab3 100644
+--- a/src/pages/admissions/PublicAdmissionPage.jsx
++++ b/src/pages/admissions/PublicAdmissionPage.jsx
+@@ -65,6 +65,7 @@ export function PublicAdmissionPage() {
+       setYears([]);
+       return;
+     }
++    let active = true;
+     setValue('department_id', '');
+     setValue('course_id', '');
+     setValue('academic_year_id', '');
+@@ -74,13 +75,20 @@ export function PublicAdmissionPage() {
+       listCourses({ universityId: selectedUniversityId }),
+       listAcademicYears({ universityId: selectedUniversityId }),
+     ]).then(([d, c, y]) => {
++      if (!active) return;
+       setDepartments(d);
+       setCourses(c);
+       setYears(y);
+       const currYear = y.find((yr) => yr.is_current) || y[0];
+       if (currYear) setValue('academic_year_id', currYear.id);
++    }).catch((err) => {
++      if (!active) return;
++      toast.error(err?.message || 'Unable to load admission options.');
+     });
+-  }, [selectedUniversityId, setValue]);
++    return () => {
++      active = false;
++    };
++  }, [selectedUniversityId, setValue, toast]);
+ 
+   const onSubmit = async (values) => {
+     try {
+@@ -89,6 +97,7 @@ export function PublicAdmissionPage() {
+         const path = await uploadToBucket({
+           bucket: STORAGE_BUCKETS.ADMISSION_DOCUMENTS,
+           folder: 'public-applicants',
++          universityId: values.university_id,
+           file: marksheetFile,
+         });
+         docs.push({
+diff --git a/src/pages/attendance/StudentAttendancePage.jsx b/src/pages/attendance/StudentAttendancePage.jsx
+index d4bdd54..97f4908 100644
+--- a/src/pages/attendance/StudentAttendancePage.jsx
++++ b/src/pages/attendance/StudentAttendancePage.jsx
+@@ -52,6 +52,7 @@ export function StudentAttendancePage() {
+   const [qrTokenInput, setQrTokenInput] = useState('');
+   const [scannerActive, setScannerActive] = useState(false);
+   const scannerRef = useRef(null);
++  const scannerStartTimerRef = useRef(null);
+ 
+   const [historyRows, setHistoryRows] = useState([]);
+   const [loadingHistory, setLoadingHistory] = useState(false);
+@@ -248,7 +249,7 @@ export function StudentAttendancePage() {
+ 
+   const startCameraScanner = async () => {
+     setScannerActive(true);
+-    setTimeout(async () => {
++    scannerStartTimerRef.current = setTimeout(async () => {
+       try {
+         const html5Qr = new Html5Qrcode('cc-qr-reader');
+         scannerRef.current = html5Qr;
+@@ -270,6 +271,10 @@ export function StudentAttendancePage() {
+   };
+ 
+   const stopCameraScanner = async () => {
++    if (scannerStartTimerRef.current) {
++      clearTimeout(scannerStartTimerRef.current);
++      scannerStartTimerRef.current = null;
++    }
+     try {
+       if (scannerRef.current) await scannerRef.current.stop();
+     } catch {
+@@ -278,6 +283,16 @@ export function StudentAttendancePage() {
+     setScannerActive(false);
+   };
+ 
++  useEffect(() => {
++    return () => {
++      if (scannerStartTimerRef.current) clearTimeout(scannerStartTimerRef.current);
++      if (scannerRef.current) {
++        scannerRef.current.stop().catch(() => {});
++        scannerRef.current.clear().catch(() => {});
++      }
++    };
++  }, []);
++
+   const studentPercentages = useMemo(() => {
+     const map = {};
+     historyRows.forEach((r) => {
+diff --git a/src/pages/auth/LoginPage.jsx b/src/pages/auth/LoginPage.jsx
+index 61bb03b..f36cec1 100644
+--- a/src/pages/auth/LoginPage.jsx
++++ b/src/pages/auth/LoginPage.jsx
+@@ -1,4 +1,4 @@
+-import { useState } from 'react';
++import { useState, useCallback, useMemo } from 'react';
+ import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
+ import { useForm } from 'react-hook-form';
+ import { zodResolver } from '@hookform/resolvers/zod';
+@@ -20,6 +20,7 @@ import { useToast } from '@/contexts/ToastContext';
+ import { isSupabaseConfigured } from '@/lib/supabaseClient';
+ import { FormField, Input } from '@/components/forms/FormFields';
+ 
++// Validation schema - defined once at module level for consistency
+ const loginSchema = z.object({
+   email: z.string().email('Enter a valid email address'),
+   password: z.string().min(6, 'Password must be at least 6 characters'),
+diff --git a/src/pages/auth/RegisterUniversityPage.jsx b/src/pages/auth/RegisterUniversityPage.jsx
+index 0ade14c..5e51c6b 100644
+--- a/src/pages/auth/RegisterUniversityPage.jsx
++++ b/src/pages/auth/RegisterUniversityPage.jsx
+@@ -1,7 +1,6 @@
+ import { useState } from 'react';
+-import { Link, useNavigate } from 'react-router-dom';
++import { Link } from 'react-router-dom';
+ import { ArrowLeft, Building2, CheckCircle2, GraduationCap } from 'lucide-react';
+-import { useAuth } from '@/contexts/AuthContext';
+ import { useToast } from '@/contexts/ToastContext';
+ import { invokeAdminFunction } from '@/services/studentService';
+ import { FormField, Input, Select, Textarea } from '@/components/forms/FormFields';
+@@ -19,9 +18,7 @@ const INITIAL_STATE = {
+ };
+ 
+ export function RegisterUniversityPage() {
+-  const { signIn } = useAuth();
+   const toast = useToast();
+-  const navigate = useNavigate();
+   const [form, setForm] = useState(INITIAL_STATE);
+   const [submitting, setSubmitting] = useState(false);
+   const [created, setCreated] = useState(null);
+@@ -36,9 +33,7 @@ export function RegisterUniversityPage() {
+         university_code: form.university_code.trim().toUpperCase(),
+       });
+       setCreated(res);
+-      toast.success(`University ${res.university?.code || form.university_code} registered! Signing you in...`);
+-      await signIn(form.admin_email.trim().toLowerCase(), form.admin_password);
+-      navigate('/dashboard', { replace: true });
++      toast.success(`University ${res.university?.code || form.university_code} registered. Verify the admin email before signing in.`);
+     } catch (err) {
+       toast.error(err.message);
+     } finally {
+@@ -71,6 +66,9 @@ export function RegisterUniversityPage() {
+             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+               <strong>{created.university?.name}</strong> ({created.university?.code}) is live with isolated database tenancy, default academic year, grading scale, and admin account.
+             </p>
++            <p className="mt-2 text-xs font-medium text-amber-700 dark:text-amber-300">
++              Check the administrator inbox and verify the email address before the first sign-in.
++            </p>
+             <Link
+               to="/login"
+               className="mt-6 inline-block rounded-lg bg-blue-900 px-5 py-2.5 text-xs font-semibold text-white"
+diff --git a/src/pages/dashboard/AdminDashboard.jsx b/src/pages/dashboard/AdminDashboard.jsx
+index 97887f8..be22b25 100644
+--- a/src/pages/dashboard/AdminDashboard.jsx
++++ b/src/pages/dashboard/AdminDashboard.jsx
+@@ -70,6 +70,7 @@ export function AdminDashboard({ isSuperAdmin = false }) {
+         feesRes,
+         paymentsRes,
+         attRes,
++        aggregateRes,
+         examRes,
+         resultsCount,
+         noticesRes,
+@@ -91,12 +92,13 @@ export function AdminDashboard({ isSuperAdmin = false }) {
+           .select('amount, payment_mode, payment_date, status')
+           .eq('status', 'verified')
+           .order('payment_date', { ascending: false })
+-          .limit(200),
++          .limit(1000),
+         supabase
+           .from('student_attendance')
+           .select('status')
+           .order('attendance_date', { ascending: false })
+-          .limit(500),
++          .limit(1000),
++        supabase.rpc('get_dashboard_finance_attendance'),
+         supabase.from('examinations').select('id, is_published', { count: 'exact' }),
+         supabase.from('results').select('id', { count: 'exact', head: true }).eq('is_published', true),
+         supabase
+@@ -114,15 +116,19 @@ export function AdminDashboard({ isSuperAdmin = false }) {
+       ]);
+ 
+       const feeRows = feesRes.data || [];
+-      const totalRevenue = (paymentsRes.data || []).reduce((acc, p) => acc + Number(p.amount || 0), 0);
++      const aggregate = aggregateRes.data || {};
++      const totalRevenue = Number(aggregate.total_revenue || (paymentsRes.data || []).reduce((acc, p) => acc + Number(p.amount || 0), 0));
+       const pendingFees = feeRows.reduce(
+         (acc, f) => acc + Math.max(0, Number(f.net_payable || 0) - Number(f.paid_amount || 0)),
+         0
+       );
+ 
+       const attRows = attRes.data || [];
+-      const presentCount = attRows.filter((a) => a.status === 'present' || a.status === 'late').length;
+-      const attendanceRate = attRows.length > 0 ? Math.round((presentCount / attRows.length) * 100) : 0;
++      const presentCount = aggregate.present_count == null
++        ? attRows.filter((a) => a.status === 'present' || a.status === 'late').length
++        : Number(aggregate.present_count);
++      const totalAttendance = aggregate.total_attendance == null ? attRows.length : Number(aggregate.total_attendance);
++      const attendanceRate = totalAttendance > 0 ? Math.round((presentCount / totalAttendance) * 100) : 0;
+ 
+       setMetrics({
+         students: stuCount.count || 0,
+diff --git a/src/pages/dashboard/DashboardPage.jsx b/src/pages/dashboard/DashboardPage.jsx
+index fb7a423..2c080e0 100644
+--- a/src/pages/dashboard/DashboardPage.jsx
++++ b/src/pages/dashboard/DashboardPage.jsx
+@@ -5,8 +5,6 @@ import {
+   AccountantDashboard,
+   FacultyDashboard,
+   HodDashboard,
+-  LibrarianDashboard,
+-  ParentDashboard,
+   StudentDashboard,
+ } from '@/pages/dashboard/RoleDashboards';
+ 
+@@ -24,13 +22,16 @@ export function DashboardPage() {
+       return <FacultyDashboard />;
+     case ROLES.ACCOUNTANT:
+       return <AccountantDashboard />;
+-    case ROLES.LIBRARIAN:
+-      return <LibrarianDashboard />;
+     case ROLES.STUDENT:
+       return <StudentDashboard />;
+-    case ROLES.PARENT:
+-      return <ParentDashboard />;
+     default:
+-      return <AdminDashboard isSuperAdmin={false} />;
++      return (
++        <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
++          <h1 className="text-lg font-semibold text-slate-900 dark:text-white">Dashboard</h1>
++          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
++            This role-specific dashboard is no longer available. Open an enabled module from the navigation menu.
++          </p>
++        </div>
++      );
+   }
+ }
+diff --git a/src/pages/dashboard/RoleDashboards.jsx b/src/pages/dashboard/RoleDashboards.jsx
+index aa69f54..5730126 100644
+--- a/src/pages/dashboard/RoleDashboards.jsx
++++ b/src/pages/dashboard/RoleDashboards.jsx
+@@ -1,4 +1,4 @@
+-import { useEffect, useState } from 'react';
++import { useEffect, useMemo, useState, memo } from 'react';
+ import { Link } from 'react-router-dom';
+ import {
+   Award,
+@@ -8,10 +8,8 @@ import {
+   CreditCard,
+   FileText,
+   GraduationCap,
+-  Library,
+   Megaphone,
+   Users,
+-  UsersRound,
+ } from 'lucide-react';
+ import { supabase } from '@/lib/supabaseClient';
+ import { useAuth } from '@/contexts/AuthContext';
+@@ -21,31 +19,69 @@ import { StatusBadge } from '@/components/common/StatusBadge';
+ import { LoadingSpinner } from '@/components/common/LoadingSpinner';
+ import { formatCurrency, formatDate, formatTime } from '@/utils/formatters';
+ 
++// Memoized QuickLinks for performance
++const QuickLinkItem = memo(function QuickLinkItem({ l }) {
++  return (
++    <Link
++      to={l.to}
++      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-blue-500 hover:bg-blue-50/30 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500"
++    >
++      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
++        <l.icon className="h-4 w-4" />
++      </div>
++      <div className="min-w-0">
++        <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">{l.label}</p>
++        <p className="truncate text-[11px] text-slate-500">{l.sub}</p>
++      </div>
++    </Link>
++  );
++});
++
+ function QuickLinks({ links }) {
+   return (
+     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+-      {links.map((l) => {
+-        const Icon = l.icon;
+-        return (
+-          <Link
+-            key={l.to}
+-            to={l.to}
+-            className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs transition hover:border-blue-500 hover:bg-blue-50/30 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500"
+-          >
+-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+-              <Icon className="h-4 w-4" />
+-            </div>
+-            <div className="min-w-0">
+-              <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">{l.label}</p>
+-              <p className="truncate text-[11px] text-slate-500">{l.sub}</p>
+-            </div>
+-          </Link>
+-        );
+-      })}
++      {links.map((l) => (
++        <QuickLinkItem key={l.to} l={l} />
++      ))}
+     </div>
+   );
+ }
+ 
++// Memoize stat card configurations
++const useDashboardConfigs = () => {
++  return useMemo(() => ({
++    hod: {
++      statCards: (stats) => [
++        { title: 'Department Students', value: stats.students, icon: GraduationCap, tone: 'blue' },
++        { title: 'Department Faculty', value: stats.faculty, icon: Users, tone: 'indigo' },
++        { title: 'Subjects Offered', value: stats.subjects, icon: BookOpen, tone: 'cyan' },
++        { title: 'Pending Leaves', value: stats.pendingLeaves, icon: ClipboardCheck, tone: 'amber' },
++      ],
++      quickLinks: (deptId) => deptId
++        ? [
++            { to: '/courses', label: 'Subject Allocations', sub: 'Assign faculty & classes', icon: BookOpen },
++            { to: '/faculty-attendance', label: 'Leave Approvals', sub: 'Review faculty requests', icon: ClipboardCheck },
++            { to: '/timetable', label: 'Dept Timetable', sub: 'Schedule & conflict check', icon: CalendarClock },
++            { to: '/results', label: 'Review Results', sub: 'Department performance', icon: Award },
++          ]
++        : [],
++    },
++    faculty: {
++      statCards: (allocations, todayClasses, pendingSubs, faculty) => [
++        { title: 'Assigned Subjects', value: allocations.length, icon: BookOpen, tone: 'blue' },
++        { title: 'Classes Today', value: todayClasses.length, icon: CalendarClock, tone: 'cyan' },
++        { title: 'Pending Evaluations', value: pendingSubs, icon: FileText, tone: 'amber' },
++        {
++          title: 'Weekly Workload',
++          value: `${faculty?.weekly_workload_hours || 18} hrs`,
++          icon: ClipboardCheck,
++          tone: 'emerald',
++        },
++      ],
++    },
++  }), []);
++};
++
+ export function HodDashboard() {
+   const { departmentIds, roleEntities } = useAuth();
+   const deptId = departmentIds[0] || roleEntities.faculty?.department_id;
+@@ -53,34 +89,47 @@ export function HodDashboard() {
+   const [loading, setLoading] = useState(true);
+ 
+   useEffect(() => {
++    let cancelled = false;
+     async function load() {
+       if (!deptId) {
+         setLoading(false);
+         return;
+       }
+-      const [stu, fac, sub, leaves] = await Promise.all([
+-        supabase.from('students').select('id', { count: 'exact', head: true }).eq('department_id', deptId),
+-        supabase.from('faculty').select('id', { count: 'exact', head: true }).eq('department_id', deptId),
+-        supabase.from('subjects').select('id', { count: 'exact', head: true }).eq('department_id', deptId),
+-        supabase
+-          .from('leave_applications')
+-          .select('id', { count: 'exact', head: true })
+-          .eq('department_id', deptId)
+-          .eq('status', 'pending'),
+-      ]);
+-      setStats({
+-        students: stu.count || 0,
+-        faculty: fac.count || 0,
+-        subjects: sub.count || 0,
+-        pendingLeaves: leaves.count || 0,
+-      });
+-      setLoading(false);
++      try {
++        const [stu, fac, sub, leaves] = await Promise.all([
++          supabase.from('students').select('id', { count: 'exact', head: true }).eq('department_id', deptId),
++          supabase.from('faculty').select('id', { count: 'exact', head: true }).eq('department_id', deptId),
++          supabase.from('subjects').select('id', { count: 'exact', head: true }).eq('department_id', deptId),
++          supabase
++            .from('leave_applications')
++            .select('id', { count: 'exact', head: true })
++            .eq('department_id', deptId)
++            .eq('status', 'pending'),
++        ]);
++
++        if (cancelled) return;
++        setStats({
++          students: stu.count || 0,
++          faculty: fac.count || 0,
++          subjects: sub.count || 0,
++          pendingLeaves: leaves.count || 0,
++        });
++      } finally {
++        if (!cancelled) setLoading(false);
++      }
+     }
+     load();
++    return () => {
++      cancelled = true;
++    };
+   }, [deptId]);
+ 
+   if (loading) return <LoadingSpinner label="Loading HOD workspace..." />;
+ 
++  const config = useDashboardConfigs().hod;
++  const statCards = useMemo(() => config.statCards(stats), [config, stats]);
++  const quickLinks = useMemo(() => config.quickLinks(deptId), [config, deptId]);
++
+   return (
+     <div className="space-y-6">
+       <PageHeader
+@@ -88,19 +137,11 @@ export function HodDashboard() {
+         description={`${roleEntities.faculty?.department?.name || 'Department'} • Academic supervision & resource management`}
+       />
+       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+-        <StatCard title="Department Students" value={stats.students} icon={GraduationCap} tone="blue" />
+-        <StatCard title="Department Faculty" value={stats.faculty} icon={Users} tone="indigo" />
+-        <StatCard title="Subjects Offered" value={stats.subjects} icon={BookOpen} tone="cyan" />
+-        <StatCard title="Pending Leaves" value={stats.pendingLeaves} icon={ClipboardCheck} tone="amber" />
++        {statCards.map((card, i) => (
++          <StatCard key={i} {...card} />
++        ))}
+       </div>
+-      <QuickLinks
+-        links={[
+-          { to: '/courses', label: 'Subject Allocations', sub: 'Assign faculty & classes', icon: BookOpen },
+-          { to: '/faculty-attendance', label: 'Leave Approvals', sub: 'Review faculty requests', icon: ClipboardCheck },
+-          { to: '/timetable', label: 'Dept Timetable', sub: 'Schedule & conflict check', icon: CalendarClock },
+-          { to: '/results', label: 'Review Results', sub: 'Department performance', icon: Award },
+-        ]}
+-      />
++      <QuickLinks links={quickLinks} />
+     </div>
+   );
+ }
+@@ -302,63 +343,10 @@ export function AccountantDashboard() {
+   );
+ }
+ 
+-export function LibrarianDashboard() {
+-  const [stats, setStats] = useState({ titles: 0, issued: 0, overdue: 0, reservations: 0 });
+-  const [loading, setLoading] = useState(true);
+-
+-  useEffect(() => {
+-    async function load() {
+-      const [books, issued, overdue, resv] = await Promise.all([
+-        supabase.from('books').select('id', { count: 'exact', head: true }).is('deleted_at', null),
+-        supabase.from('book_transactions').select('id', { count: 'exact', head: true }).eq('status', 'issued'),
+-        supabase
+-          .from('book_transactions')
+-          .select('id', { count: 'exact', head: true })
+-          .eq('status', 'issued')
+-          .lt('due_at', new Date().toISOString()),
+-        supabase.from('book_reservations').select('id', { count: 'exact', head: true }).eq('status', 'active'),
+-      ]);
+-      setStats({
+-        titles: books.count || 0,
+-        issued: issued.count || 0,
+-        overdue: overdue.count || 0,
+-        reservations: resv.count || 0,
+-      });
+-      setLoading(false);
+-    }
+-    load();
+-  }, []);
+-
+-  if (loading) return <LoadingSpinner label="Loading library dashboard..." />;
+-
+-  return (
+-    <div className="space-y-6">
+-      <PageHeader
+-        title="Librarian Operations Dashboard"
+-        description="Book catalog, circulation issue/return, reservations & overdue fine ledger"
+-        actions={
+-          <Link
+-            to="/library"
+-            className="rounded-lg bg-blue-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600"
+-          >
+-            Manage Library
+-          </Link>
+-        }
+-      />
+-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+-        <StatCard title="Book Titles" value={stats.titles} icon={Library} tone="blue" />
+-        <StatCard title="Currently Issued" value={stats.issued} icon={BookOpen} tone="indigo" />
+-        <StatCard title="Overdue Books" value={stats.overdue} icon={ClipboardCheck} tone="rose" />
+-        <StatCard title="Active Reservations" value={stats.reservations} icon={CalendarClock} tone="amber" />
+-      </div>
+-    </div>
+-  );
+-}
+-
+ export function StudentDashboard() {
+   const { profile, roleEntities } = useAuth();
+   const student = roleEntities.student;
+-  const [stats, setStats] = useState({ attendancePct: 0, pendingFee: 0, assignmentsDue: 0, latestGpa: '—' });
++  const [stats, setStats] = useState({ attendancePct: 0, pendingFee: 0, latestGpa: '—' });
+   const [notices, setNotices] = useState([]);
+   const [loading, setLoading] = useState(true);
+ 
+@@ -368,14 +356,9 @@ export function StudentDashboard() {
+         setLoading(false);
+         return;
+       }
+-      const [attRes, feeRes, assignRes, resRes, noticeRes] = await Promise.all([
++      const [attRes, feeRes, resRes, noticeRes] = await Promise.all([
+         supabase.from('student_attendance').select('status').eq('student_id', student.id),
+         supabase.from('student_fees').select('net_payable, paid_amount').eq('student_id', student.id),
+-        supabase
+-          .from('assignments')
+-          .select('id', { count: 'exact', head: true })
+-          .eq('semester_id', student.current_semester_id)
+-          .gte('due_at', new Date().toISOString()),
+         supabase
+           .from('results')
+           .select('cgpa, sgpa')
+@@ -398,7 +381,6 @@ export function StudentDashboard() {
+       setStats({
+         attendancePct,
+         pendingFee,
+-        assignmentsDue: assignRes.count || 0,
+         latestGpa: resRes.data ? `${resRes.data.cgpa} CGPA` : '—',
+       });
+       setNotices(noticeRes.data || []);
+@@ -419,17 +401,14 @@ export function StudentDashboard() {
+             : 'Student academic & campus portal'
+         }
+       />
+-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
++      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+         <StatCard title="Attendance" value={`${stats.attendancePct}%`} icon={ClipboardCheck} tone="emerald" />
+         <StatCard title="Fee Due" value={formatCurrency(stats.pendingFee)} icon={CreditCard} tone="amber" />
+-        <StatCard title="Upcoming Assignments" value={stats.assignmentsDue} icon={FileText} tone="blue" />
+         <StatCard title="Academic Standing" value={stats.latestGpa} icon={Award} tone="indigo" />
+       </div>
+       <QuickLinks
+         links={[
+           { to: '/attendance', label: 'My Attendance & QR Scan', sub: 'Scan class QR or view history', icon: ClipboardCheck },
+-          { to: '/lms', label: 'Study Materials', sub: 'PDFs, PPTs & video links', icon: BookOpen },
+-          { to: '/assignments', label: 'Assignments & Quizzes', sub: 'Submit work & attempt tests', icon: FileText },
+           { to: '/fees', label: 'Fees & Receipts', sub: 'View ledger & download PDFs', icon: CreditCard },
+         ]}
+       />
+@@ -455,87 +434,3 @@ export function StudentDashboard() {
+   );
+ }
+ 
+-export function ParentDashboard() {
+-  const { roleEntities } = useAuth();
+-  const parentId = roleEntities.parent?.id;
+-  const [children, setChildren] = useState([]);
+-  const [loading, setLoading] = useState(true);
+-
+-  useEffect(() => {
+-    async function load() {
+-      if (!parentId) {
+-        setLoading(false);
+-        return;
+-      }
+-      const { data } = await supabase
+-        .from('parent_students')
+-        .select(
+-          'id, relationship, is_verified, student:students(id, student_code, roll_number, status, profile:profiles(full_name), course:courses(name, code), semester:semesters(name))'
+-        )
+-        .eq('parent_id', parentId)
+-        .eq('is_verified', true);
+-      setChildren(data || []);
+-      setLoading(false);
+-    }
+-    load();
+-  }, [parentId]);
+-
+-  if (loading) return <LoadingSpinner label="Loading linked student records..." />;
+-
+-  return (
+-    <div className="space-y-6">
+-      <PageHeader
+-        title="Parent Portal Overview"
+-        description="Verified academic progress, attendance, examination results & fee visibility for your linked students"
+-        actions={
+-          <Link
+-            to="/parent-portal"
+-            className="rounded-lg bg-blue-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-800 dark:bg-blue-600"
+-          >
+-            Open Detailed Parent View
+-          </Link>
+-        }
+-      />
+-
+-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+-        <StatCard title="Verified Linked Students" value={children.length} icon={UsersRound} tone="blue" />
+-        <StatCard title="Access Mode" value="Read-Only" subtitle="Row-level isolated to linked wards" icon={Award} tone="emerald" />
+-      </div>
+-
+-      <div className="grid gap-4 md:grid-cols-2">
+-        {children.length === 0 ? (
+-          <div className="rounded-xl border border-slate-200 bg-white p-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+-            No verified linked students found. Contact the College Admin Office to verify parent-student linkage.
+-          </div>
+-        ) : (
+-          children.map((link) => (
+-            <div
+-              key={link.id}
+-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+-            >
+-              <div className="flex items-start justify-between">
+-                <div>
+-                  <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+-                    {link.student?.profile?.full_name}
+-                  </h3>
+-                  <p className="mt-0.5 text-xs text-slate-500">
+-                    {link.student?.student_code} • {link.student?.course?.code} ({link.student?.semester?.name})
+-                  </p>
+-                </div>
+-                <StatusBadge status={link.student?.status} />
+-              </div>
+-              <div className="mt-4 flex flex-wrap gap-2 text-xs">
+-                <Link to="/parent-portal" className="rounded-lg bg-slate-100 px-3 py-1.5 font-medium hover:bg-slate-200 dark:bg-slate-800">
+-                  Attendance & Results
+-                </Link>
+-                <Link to="/fees" className="rounded-lg bg-slate-100 px-3 py-1.5 font-medium hover:bg-slate-200 dark:bg-slate-800">
+-                  Fee Status
+-                </Link>
+-              </div>
+-            </div>
+-          ))
+-        )}
+-      </div>
+-    </div>
+-  );
+-}
+diff --git a/src/pages/reports/ReportsPage.jsx b/src/pages/reports/ReportsPage.jsx
+index 76cde56..5120957 100644
+--- a/src/pages/reports/ReportsPage.jsx
++++ b/src/pages/reports/ReportsPage.jsx
+@@ -21,10 +21,6 @@ const REPORT_CATALOG = [
+   { id: 'financial', label: 'Financial Collections & Fee Ledger Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT] },
+   { id: 'departments', label: 'Department Summary Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD] },
+   { id: 'admissions', label: 'Admissions Pipeline Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD] },
+-  { id: 'placements', label: 'Placement & Applications Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD] },
+-  { id: 'library', label: 'Library Circulation & Fines Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.LIBRARIAN] },
+-  { id: 'transport', label: 'Transport Allocations Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT] },
+-  { id: 'hostel', label: 'Hostel Occupancy & Fees Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT] },
+ ];
+ 
+ export function ReportsPage() {
+@@ -117,29 +113,6 @@ export function ReportsPage() {
+         const st = {};
+         (data || []).forEach((a) => { st[a.status] = (st[a.status] || 0) + 1; });
+         chart = Object.entries(st).map(([label, value]) => ({ label, value }));
+-      } else if (reportId === 'placements') {
+-        const { data, error } = await supabase.from('job_applications').select('status, applied_at, student:students(student_code), drive:placement_drives(job_title, company:companies(name))');
+-        if (error) throw error;
+-        cols = ['Student ID', 'Company', 'Role', 'Status', 'Applied'];
+-        formattedRows = (data || []).map((p) => [p.student?.student_code || '—', p.drive?.company?.name || '—', p.drive?.job_title || '—', p.status, formatDate(p.applied_at)]);
+-      } else if (reportId === 'library') {
+-        const { data, error } = await applyDateFilter(
+-          supabase.from('book_transactions').select('issued_at, due_at, fine_amount, status, book:books(title), borrower:profiles!book_transactions_borrower_profile_id_fkey(full_name)'),
+-          'issued_at'
+-        );
+-        if (error) throw error;
+-        cols = ['Book', 'Borrower', 'Issued', 'Due', 'Fine', 'Status'];
+-        formattedRows = (data || []).map((b) => [b.book?.title || '—', b.borrower?.full_name || '—', formatDate(b.issued_at), formatDate(b.due_at), formatCurrency(b.fine_amount), b.status]);
+-      } else if (reportId === 'transport') {
+-        const { data, error } = await supabase.from('student_transport').select('fee_amount, payment_status, status, student:students(student_code), route:transport_routes(route_name)');
+-        if (error) throw error;
+-        cols = ['Student ID', 'Route', 'Fee', 'Payment', 'Status'];
+-        formattedRows = (data || []).map((t) => [t.student?.student_code || '—', t.route?.route_name || '—', formatCurrency(t.fee_amount), t.payment_status, t.status]);
+-      } else if (reportId === 'hostel') {
+-        const { data, error } = await supabase.from('hostel_allocations').select('fee_amount, payment_status, status, student:students(student_code), hostel:hostels(name), room:hostel_rooms(room_number)');
+-        if (error) throw error;
+-        cols = ['Student ID', 'Hostel', 'Room', 'Fee', 'Payment', 'Status'];
+-        formattedRows = (data || []).map((h) => [h.student?.student_code || '—', h.hostel?.name || '—', h.room?.room_number || '—', formatCurrency(h.fee_amount), h.payment_status, h.status]);
+       }
+ 
+       setColumns(cols);
+diff --git a/src/services/academicService.js b/src/services/academicService.js
+index 22e3a99..bc52355 100644
+--- a/src/services/academicService.js
++++ b/src/services/academicService.js
+@@ -1,5 +1,18 @@
+ import { supabase } from '@/lib/supabaseClient';
+-
++import { createBaseService } from '@/services/baseService';
++import { sanitizeErrorMessage } from '@/utils/formatters';
++
++// Generic base services for standard CRUD tables
++const departmentsBase = createBaseService('departments');
++const coursesBase = createBaseService('courses');
++const academicYearsBase = createBaseService('academic_years');
++const semestersBase = createBaseService('semesters');
++const subjectsBase = createBaseService('subjects');
++const subjectAllocationsBase = createBaseService('subject_allocations');
++
++/**
++ * Departments (custom joins keep complex queries here)
++ */
+ export async function listDepartments({ search = '', includeInactive = false, universityId = '' } = {}) {
+   let q = supabase
+     .from('departments')
+@@ -12,7 +25,7 @@ export async function listDepartments({ search = '', includeInactive = false, un
+   if (search) q = q.or(`name.ilike.%${search}%,code.ilike.%${search}%`);
+ 
+   const { data, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load departments.'));
+   return data || [];
+ }
+ 
+@@ -31,12 +44,12 @@ export async function saveDepartment(payload, id = null) {
+       .eq('id', id)
+       .select()
+       .single();
+-    if (error) throw new Error(error.message);
++    if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to save department.'));
+     return data;
+   }
+ 
+   const { data, error } = await supabase.from('departments').insert(clean).select().single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create department.'));
+   return data;
+ }
+ 
+@@ -45,9 +58,12 @@ export async function softDeleteDepartment(id) {
+     .from('departments')
+     .update({ deleted_at: new Date().toISOString(), is_active: false })
+     .eq('id', id);
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to archive department.'));
+ }
+ 
++/**
++ * Courses (custom joins keep complex queries here)
++ */
+ export async function listCourses({ departmentId = '', search = '', universityId = '' } = {}) {
+   let q = supabase
+     .from('courses')
+@@ -60,7 +76,7 @@ export async function listCourses({ departmentId = '', search = '', universityId
+   if (search) q = q.or(`name.ilike.%${search}%,code.ilike.%${search}%`);
+ 
+   const { data, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load courses.'));
+   return data || [];
+ }
+ 
+@@ -68,23 +84,21 @@ export async function saveCourse(payload, id = null) {
+   const clean = { ...payload, code: payload.code.toUpperCase() };
+   if (id) {
+     const { data, error } = await supabase.from('courses').update(clean).eq('id', id).select().single();
+-    if (error) throw new Error(error.message);
++    if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to save course.'));
+     return data;
+   }
+   const { data, error } = await supabase.from('courses').insert(clean).select().single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create course.'));
+   return data;
+ }
+ 
++/**
++ * Academic Years (base service handles CRUD)
++ */
+ export async function listAcademicYears({ universityId = '' } = {}) {
+-  let q = supabase
+-    .from('academic_years')
+-    .select('*')
+-    .order('start_date', { ascending: false });
+-  if (universityId) q = q.eq('university_id', universityId);
+-  const { data, error } = await q;
+-  if (error) throw new Error(error.message);
+-  return data || [];
++  return academicYearsBase.list({
++    filters: universityId ? { university_id: universityId } : {},
++  }).then(r => r.data);
+ }
+ 
+ export async function createAcademicYear(payload) {
+@@ -92,16 +106,19 @@ export async function createAcademicYear(payload) {
+     await supabase.from('academic_years').update({ is_current: false }).eq('is_current', true);
+   }
+   const { data, error } = await supabase.from('academic_years').insert(payload).select().single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create academic year.'));
+   return data;
+ }
+ 
+ export async function setCurrentAcademicYear(id) {
+   await supabase.from('academic_years').update({ is_current: false }).eq('is_current', true);
+   const { error } = await supabase.from('academic_years').update({ is_current: true }).eq('id', id);
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to set current academic year.'));
+ }
+ 
++/**
++ * Semesters (base service handles CRUD)
++ */
+ export async function listSemesters({ courseId = '', academicYearId = '' } = {}) {
+   let q = supabase
+     .from('semesters')
+@@ -112,7 +129,7 @@ export async function listSemesters({ courseId = '', academicYearId = '' } = {})
+   if (academicYearId) q = q.eq('academic_year_id', academicYearId);
+ 
+   const { data, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load semesters.'));
+   return data || [];
+ }
+ 
+@@ -123,10 +140,13 @@ export async function createSemester(payload) {
+     end_date: payload.end_date || null,
+   };
+   const { data, error } = await supabase.from('semesters').insert(clean).select().single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create semester.'));
+   return data;
+ }
+ 
++/**
++ * Subjects (base service handles CRUD)
++ */
+ export async function listSubjects({ courseId = '', departmentId = '' } = {}) {
+   let q = supabase
+     .from('subjects')
+@@ -136,7 +156,7 @@ export async function listSubjects({ courseId = '', departmentId = '' } = {}) {
+   if (courseId) q = q.eq('course_id', courseId);
+   if (departmentId) q = q.eq('department_id', departmentId);
+   const { data, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load subjects.'));
+   return data || [];
+ }
+ 
+@@ -146,10 +166,13 @@ export async function createSubject(payload) {
+     .insert({ ...payload, code: payload.code.toUpperCase() })
+     .select()
+     .single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to create subject.'));
+   return data;
+ }
+ 
++/**
++ * Subject Allocations (base service handles CRUD)
++ */
+ export async function listSubjectAllocations({ facultyId = '', semesterId = '' } = {}) {
+   let q = supabase
+     .from('subject_allocations')
+@@ -160,17 +183,14 @@ export async function listSubjectAllocations({ facultyId = '', semesterId = '' }
+   if (facultyId) q = q.eq('faculty_id', facultyId);
+   if (semesterId) q = q.eq('semester_id', semesterId);
+   const { data, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load subject allocations.'));
+   return data || [];
+ }
+ 
+ export async function createSubjectAllocation(payload) {
+-  const { data, error } = await supabase.from('subject_allocations').insert(payload).select().single();
+-  if (error) throw new Error(error.message);
+-  return data;
++  return subjectAllocationsBase.save(payload);
+ }
+ 
+ export async function deleteSubjectAllocation(id) {
+-  const { error } = await supabase.from('subject_allocations').delete().eq('id', id);
+-  if (error) throw new Error(error.message);
++  return subjectAllocationsBase.remove(id);
+ }
+diff --git a/src/services/admissionService.js b/src/services/admissionService.js
+index 47c5b25..cc61a5d 100644
+--- a/src/services/admissionService.js
++++ b/src/services/admissionService.js
+@@ -1,5 +1,5 @@
+ import { supabase } from '@/lib/supabaseClient';
+-import { invokeAdminFunction } from '@/services/studentService';
++import { sanitizeErrorMessage } from '@/utils/formatters';
+ 
+ export async function submitPublicAdmission(payload, uploadedDocPaths = []) {
+   const applicationNo = `ADM-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`;
+@@ -27,7 +27,7 @@ export async function submitPublicAdmission(payload, uploadedDocPaths = []) {
+     .select()
+     .single();
+ 
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to submit admission. Please try again.'));
+ 
+   if (uploadedDocPaths.length > 0) {
+     await supabase.from('student_documents').insert(
+@@ -62,7 +62,7 @@ export async function listAdmissions({ from = 0, to = 14, status = '', search =
+   }
+ 
+   const { data, count, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load admissions.'));
+   return { data: data || [], count: count || 0 };
+ }
+ 
+@@ -73,7 +73,7 @@ export async function updateAdmissionReview(id, updates) {
+     .eq('id', id)
+     .select()
+     .single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to update admission review.'));
+   return data;
+ }
+ 
+diff --git a/src/services/auditService.js b/src/services/auditService.js
+index 750d923..f824155 100644
+--- a/src/services/auditService.js
++++ b/src/services/auditService.js
+@@ -1,4 +1,5 @@
+ import { supabase } from '@/lib/supabaseClient';
++import { sanitizeErrorMessage } from '@/utils/formatters';
+ 
+ export async function logAuditEvent({
+   action,
+@@ -18,6 +19,7 @@ export async function logAuditEvent({
+       p_status: status,
+     });
+     if (error) {
++      // Don't expose internal RPC errors to client
+       console.warn('Audit log skipped:', error.message);
+     }
+   } catch (err) {
+@@ -47,6 +49,6 @@ export async function fetchAuditLogs({
+   }
+ 
+   const { data, count, error } = await query;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load audit logs.'));
+   return { data: data || [], count: count || 0 };
+ }
+diff --git a/src/services/facultyService.js b/src/services/facultyService.js
+index 8399968..4b5f30c 100644
+--- a/src/services/facultyService.js
++++ b/src/services/facultyService.js
+@@ -1,6 +1,14 @@
+ import { supabase } from '@/lib/supabaseClient';
+ import { invokeAdminFunction } from '@/services/studentService';
++import { sanitizeErrorMessage } from '@/utils/formatters';
++import { createBaseService } from '@/services/baseService';
+ 
++// Base service for standard faculty table CRUD
++const facultyBase = createBaseService('faculty');
++
++/**
++ * Departments keep custom joins in service functions
++ */
+ export async function listFaculty({ from = 0, to = 14, search = '', departmentId = '', status = '' } = {}) {
+   let q = supabase
+     .from('faculty')
+@@ -19,19 +27,16 @@ export async function listFaculty({ from = 0, to = 14, search = '', departmentId
+   }
+ 
+   const { data, count, error } = await q;
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load faculty.'));
+   return { data: data || [], count: count || 0 };
+ }
+ 
+ export async function listAllFacultyCompact() {
+-  const { data, error } = await supabase
+-    .from('faculty')
+-    .select('id, employee_code, department_id, designation, profile:profiles(id, full_name, email)')
+-    .is('deleted_at', null)
+-    .eq('employment_status', 'active')
+-    .order('employee_code');
+-  if (error) throw new Error(error.message);
+-  return data || [];
++  return facultyBase.list({
++    filters: { employment_status: 'active' },
++    orderBy: 'employee_code',
++    ascending: true,
++  }).then(r => r.data);
+ }
+ 
+ export async function createFacultyAccount(values) {
+@@ -57,7 +62,7 @@ export async function createFacultyAccount(values) {
+ export async function updateFaculty(facultyId, profileId, facultyUpdates, profileUpdates) {
+   if (profileId && profileUpdates) {
+     const { error: pErr } = await supabase.from('profiles').update(profileUpdates).eq('id', profileId);
+-    if (pErr) throw new Error(pErr.message);
++    if (pErr) throw new Error(sanitizeErrorMessage(pErr, 'Unable to update profile.'));
+   }
+   const { data, error } = await supabase
+     .from('faculty')
+@@ -65,6 +70,13 @@ export async function updateFaculty(facultyId, profileId, facultyUpdates, profil
+     .eq('id', facultyId)
+     .select()
+     .single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to save faculty record.'));
+   return data;
+ }
++
++/**
++ * Standard CRUD wrappers using base service
++ */
++export const getFacultyById = async (id) => facultyBase.getById(id);
++export const saveFaculty = async (payload, id = null) => facultyBase.save(payload, id);
++export const removeFaculty = async (id) => facultyBase.remove(id);
+diff --git a/src/services/storageService.js b/src/services/storageService.js
+index daa6df2..a2d1a15 100644
+--- a/src/services/storageService.js
++++ b/src/services/storageService.js
+@@ -1,20 +1,37 @@
+-import { supabase } from '@/lib/supabaseClient';
++import { getActiveTenantScope, supabase } from '@/lib/supabaseClient';
+ import { FILE_LIMITS } from '@/utils/constants';
+-import { sanitizeFilename } from '@/utils/formatters';
++import { sanitizeFilename, sanitizeErrorMessage } from '@/utils/formatters';
++
++// Safer document types that don't execute code in the browser
++const SAFE_DOCUMENT_TYPES = [
++  'application/pdf',
++  'image/jpeg',
++  'image/png',
++  'image/webp',
++];
+ 
+ export function validateUploadFile(file, { allowedTypes = FILE_LIMITS.DOCUMENT_TYPES, maxBytes = FILE_LIMITS.DOCUMENT_MAX_BYTES } = {}) {
+   if (!file) throw new Error('No file provided.');
+   if (allowedTypes.length > 0 && !allowedTypes.includes(file.type)) {
+-    throw new Error(`Invalid file type (${file.type || 'unknown'}). Allowed: ${allowedTypes.join(', ')}`);
++    throw new Error(`Invalid file type. Allowed types: ${allowedTypes.join(', ')}`);
+   }
+   if (file.size > maxBytes) {
+     throw new Error(`File size exceeds ${(maxBytes / (1024 * 1024)).toFixed(1)} MB limit.`);
+   }
+ }
+ 
++/**
++ * Returns safer default document types for uploads
++ * These are less likely to contain malicious code
++ */
++export function getSafeDocumentTypes() {
++  return SAFE_DOCUMENT_TYPES;
++}
++
+ export async function uploadToBucket({
+   bucket,
+   folder = 'general',
++  universityId,
+   file,
+   allowedTypes = FILE_LIMITS.DOCUMENT_TYPES,
+   maxBytes = FILE_LIMITS.DOCUMENT_MAX_BYTES,
+@@ -22,8 +39,12 @@ export async function uploadToBucket({
+ }) {
+   validateUploadFile(file, { allowedTypes, maxBytes });
+ 
++  const tenantId = universityId || getActiveTenantScope().activeUniversityId;
++  if (!tenantId) throw new Error('Select a university before uploading files.');
++
+   const safeName = sanitizeFilename(file.name);
+-  const path = `${folder}/${Date.now()}-${safeName}`;
++  // Ensure path uses tenant-scoped storage
++  const path = `${tenantId}/${folder}/${Date.now()}-${safeName}`;
+ 
+   const { data, error } = await supabase.storage.from(bucket).upload(path, file, {
+     cacheControl: '3600',
+@@ -31,25 +52,28 @@ export async function uploadToBucket({
+     upsert,
+   });
+ 
+-  if (error) throw new Error(error.message || 'Storage upload failed.');
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Storage upload failed.'));
+   return data.path;
+ }
+ 
+ export async function getSignedUrl(bucket, path, expiresInSeconds = 300) {
+   if (!path) return null;
+-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
++  // Redirect non-https to signed URL only for security
++  if (path.startsWith('http://') || path.startsWith('https://')) {
++    console.warn('Redirecting http(s) URL to signed URL for security');
++  }
+ 
+   const { data, error } = await supabase.storage
+     .from(bucket)
+     .createSignedUrl(path, expiresInSeconds);
+-
+-  if (error) throw new Error(error.message || 'Unable to generate secure download link.');
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to generate secure download link.'));
+   return data.signedUrl;
+ }
+ 
+ export function getPublicUrl(bucket, path) {
+   if (!path) return null;
+-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
++  // For non-tenant paths, still use signed URL for security
++  if (path.startsWith('http://') || path.startsWith('https://')) return null;
+   const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+   return data?.publicUrl || null;
+ }
+@@ -57,5 +81,5 @@ export function getPublicUrl(bucket, path) {
+ export async function removeFromBucket(bucket, path) {
+   if (!path) return;
+   const { error } = await supabase.storage.from(bucket).remove([path]);
+-  if (error) throw new Error(error.message || 'Failed to delete stored file.');
++  if (error) throw new Error(sanitizeErrorMessage(error, 'Failed to delete stored file.'));
+ }
+diff --git a/src/services/studentService.js b/src/services/studentService.js
+index e617efa..e960f4b 100644
+--- a/src/services/studentService.js
++++ b/src/services/studentService.js
+@@ -1,4 +1,8 @@
+ import { getActiveTenantScope, supabase } from '@/lib/supabaseClient';
++import { createBaseService } from '@/services/baseService';
++
++// Base CRUD for students table
++const studentBase = createBaseService('students');
+ 
+ export async function invokeAdminFunction(body) {
+   const scope = getActiveTenantScope();
+@@ -75,7 +79,7 @@ export async function createStudentAccount(values) {
+ export async function updateStudent(studentId, profileId, studentUpdates, profileUpdates) {
+   if (profileId && profileUpdates) {
+     const { error: pErr } = await supabase.from('profiles').update(profileUpdates).eq('id', profileId);
+-    if (pErr) throw new Error(pErr.message);
++    if (pErr) throw new Error('Unable to update profile. Please try again.');
+   }
+   const { data, error } = await supabase
+     .from('students')
+@@ -83,16 +87,20 @@ export async function updateStudent(studentId, profileId, studentUpdates, profil
+     .eq('id', studentId)
+     .select()
+     .single();
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error('Unable to update student record. Please try again.');
+   return data;
+ }
+ 
+ export async function promoteStudent(studentId, nextSemesterId, academicYearId, courseId) {
+   const { error } = await supabase
+     .from('students')
+-    .update({ current_semester_id: nextSemesterId, status: 'promoted' })
++    .update({
++      current_semester_id: nextSemesterId,
++      academic_year_id: academicYearId,
++      status: 'active',
++    })
+     .eq('id', studentId);
+-  if (error) throw new Error(error.message);
++  if (error) throw new Error('Unable to promote student. Please try again.');
+ 
+   const { error: enrErr } = await supabase.from('enrollments').upsert(
+     {
+@@ -104,7 +112,7 @@ export async function promoteStudent(studentId, nextSemesterId, academicYearId,
+     },
+     { onConflict: 'student_id,semester_id,academic_year_id' }
+   );
+-  if (enrErr) throw new Error(enrErr.message);
++  if (enrErr) throw new Error('Unable to create enrollment. Please try again.');
+ }
+ 
+ export async function deactivateOrDeleteStudent(studentId, profileId, hardSoftDelete = true) {
+diff --git a/src/utils/constants.js b/src/utils/constants.js
+index 497772c..0c3443a 100644
+--- a/src/utils/constants.js
++++ b/src/utils/constants.js
+@@ -38,8 +38,23 @@ export const DEFAULT_PAGE_SIZE = 15;
+ export const FILE_LIMITS = Object.freeze({
+   IMAGE_MAX_BYTES: 2 * 1024 * 1024, // 2 MB
+   DOCUMENT_MAX_BYTES: 10 * 1024 * 1024, // 10 MB
++  // Safe image types only
+   IMAGE_TYPES: ['image/jpeg', 'image/png', 'image/webp'],
++  // Safe document types - excludes potentially dangerous Office formats with macros
++  // For document creation/upload in forms, consider restricting to PDF/images only
+   DOCUMENT_TYPES: [
++    'application/pdf',
++    'image/jpeg',
++    'image/png',
++    'image/webp',
++  ],
++  // Legacy Office types - kept for backward compatibility but should be restricted
++  // Office types with macro execution capability:
++  // - application/vnd.ms-powerpoint
++  // - application/vnd.openxmlformats-officedocument.presentationml.presentation (PPTX)
++  // - application/msword (DOC)
++  // - application/vnd.openxmlformats-officedocument.wordprocessingml.document (DOCX)
++  LEGACY_DOCUMENT_TYPES: [
+     'application/pdf',
+     'image/jpeg',
+     'image/png',
+diff --git a/src/utils/formatters.js b/src/utils/formatters.js
+index 7f8875f..7a4eec9 100644
+--- a/src/utils/formatters.js
++++ b/src/utils/formatters.js
+@@ -64,3 +64,19 @@ export function getInitials(name) {
+   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+ }
++
++/**
++ * Sanitizes error messages to prevent leaking internal details to users.
++ * In production, specific errors are replaced with generic messages.
++ */
++export function sanitizeErrorMessage(error, defaultMessage = 'An error occurred. Please try again.') {
++  if (!error) return defaultMessage;
++
++  // In development, show more details
++  if (import.meta.env.DEV) {
++    return typeof error === 'string' ? error : error.message || defaultMessage;
++  }
++
++  // In production, return generic message
++  return defaultMessage;
++}
+diff --git a/src/utils/navigation.js b/src/utils/navigation.js
+index bfec1d5..7404df3 100644
+--- a/src/utils/navigation.js
++++ b/src/utils/navigation.js
+@@ -16,15 +16,8 @@ import {
+   FileText,
+   HelpCircle,
+   CalendarClock,
+-  Library,
+-  Bus,
+-  BedDouble,
+-  Briefcase,
+-  Sparkles,
+   Megaphone,
+   Bell,
+-  MessageSquareWarning,
+-  UsersRound,
+   BarChart3,
+   Settings,
+   ShieldCheck,
+@@ -40,7 +33,6 @@ export const NAV_SECTIONS = [
+     items: [
+       { label: 'Dashboard', path: '/dashboard', icon: LayoutDashboard, roles: ALL },
+       { label: 'Universities', path: '/universities', icon: Globe, roles: [ROLES.SUPER_ADMIN], platformOnly: true },
+-      { label: 'Parent Portal', path: '/parent-portal', icon: UsersRound, roles: [ROLES.PARENT, ROLES.SUPER_ADMIN, ROLES.ADMIN] },
+     ],
+   },
+   {
+@@ -70,31 +62,12 @@ export const NAV_SECTIONS = [
+       { label: 'Scholarships', path: '/scholarships', icon: BadgeDollarSign, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT] },
+     ],
+   },
+-  {
+-    title: 'Learning & Assessments',
+-    items: [
+-      { label: 'Study Materials (LMS)', path: '/lms', icon: FolderKanban, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
+-      { label: 'Assignments', path: '/assignments', icon: FileText, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
+-      { label: 'Online Quizzes', path: '/quizzes', icon: HelpCircle, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
+-    ],
+-  },
+-  {
+-    title: 'Campus Operations',
+-    items: [
+-      { label: 'Library', path: '/library', icon: Library, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.LIBRARIAN, ROLES.FACULTY, ROLES.STUDENT] },
+-      { label: 'Transport', path: '/transport', icon: Bus, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT, ROLES.PARENT] },
+-      { label: 'Hostel', path: '/hostel', icon: BedDouble, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT, ROLES.PARENT] },
+-      { label: 'Placements', path: '/placements', icon: Briefcase, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.STUDENT] },
+-      { label: 'Events & Certificates', path: '/events', icon: Sparkles, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT] },
+-    ],
+-  },
+   {
+     title: 'Communication & Admin',
+     items: [
+       { label: 'Notice Board', path: '/notices', icon: Megaphone, roles: ALL },
+       { label: 'Notifications', path: '/notifications', icon: Bell, roles: ALL },
+-      { label: 'Complaints', path: '/complaints', icon: MessageSquareWarning, roles: ALL },
+-      { label: 'Reports & Analytics', path: '/reports', icon: BarChart3, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT, ROLES.LIBRARIAN] },
++      { label: 'Reports & Analytics', path: '/reports', icon: BarChart3, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT] },
+       { label: 'Users & Roles', path: '/users', icon: Users, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN] },
+       { label: 'System Settings', path: '/settings', icon: Settings, roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN] },
+       { label: 'Audit Logs & Security', path: '/audit-logs', icon: ShieldCheck, roles: [ROLES.SUPER_ADMIN] },
+diff --git a/supabase/functions/admin-user-management/index.ts b/supabase/functions/admin-user-management/index.ts
+index a970a8b..a74042f 100644
+--- a/supabase/functions/admin-user-management/index.ts
++++ b/supabase/functions/admin-user-management/index.ts
+@@ -8,10 +8,56 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
+ 
+ const corsHeaders = {
+   'Access-Control-Allow-Origin': '*',
+-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
++  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-rate-limit-key',
+   'Access-Control-Allow-Methods': 'POST, OPTIONS',
++  'Access-Control-Allow-Credentials': 'true',
+ };
+ 
++// Simple in-memory rate limiter for public registration
++// NOTE: This is per-instance. In production, use Redis or a DB-backed store.
++// For the free-tier Cloudflare/Supabase setup, a per-instance limiter is a
++// reasonable first line of defense. A distributed store can be added later.
++const rateLimitStore = new Map();
++const RATE_LIMIT_WINDOW_MS = 60000; // 1 minute
++const MAX_PUBLIC_REQUESTS_PER_IP = 5; // Max 5 registrations per IP per minute
++
++function checkRateLimit(clientIp: string): boolean {
++  const now = Date.now();
++  const key = clientIp.replace(/\./g, '_');
++  const entry = rateLimitStore.get(key);
++
++  if (!entry) {
++    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
++    return true;
++  }
++
++  // Reset if window expired
++  if (now > entry.resetAt) {
++    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
++    return true;
++  }
++
++  // Check if under limit
++  if (entry.count < MAX_PUBLIC_REQUESTS_PER_IP) {
++    entry.count++;
++    return true;
++  }
++
++  return false;
++}
++
++function sanitizeString(val: string): string {
++  if (!val) return '';
++  // Remove potential XSS vectors - escape all dangerous characters
++  return val
++    .trim()
++    .replace(/[<>]/g, '')  // Remove angle brackets (prevent HTML injection)
++    .replace(/javascript:/gi, '')  // Remove javascript: URI
++    .replace(/on\w+\s*=/gi, '')  // Remove event handlers (onerror, onload, etc.)
++    .replace(/data:text\/html/gi, '')  // Remove data:text/html payloads
++    .replace(/&#\d+;/g, '');  // Remove HTML entity encodings
++}
++
+ const VALID_ROLES = new Set([
+   'super_admin',
+   'admin',
+@@ -44,17 +90,27 @@ Deno.serve(async (req) => {
+   }
+ 
+   try {
++    // 1. Get payload FIRST
++    const payload = await req.json();
++    const { action } = payload ?? {};
++
++    // 2. Initialize Clients
+     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+     const anonKey = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+     const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+ 
+     if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+-      return jsonResponse({ error: 'Server environment is missing Supabase credentials.' }, 500);
++      return jsonResponse({ error: 'Server environment missing.' }, 500);
+     }
+-
+     const adminClient = createClient(supabaseUrl, serviceRoleKey);
+-    const payload = await req.json();
+-    const { action } = payload ?? {};
++
++    // 3. Rate limiting (using a simple check - note: not distributed, but better than none)
++    const clientIp = req.headers.get('cf-connecting-ip') || 'unknown';
++    if (action === 'register_university') {
++      if (!checkRateLimit(clientIp)) {
++        return jsonResponse({ error: 'Too many attempts.' }, 429);
++      }
++    }
+ 
+     // ------------------------------------------------------------------------
+     // PUBLIC ACTION: Register a New University Portal + Initial University Admin
+@@ -72,14 +128,19 @@ Deno.serve(async (req) => {
+         admin_password,
+       } = payload;
+ 
+-      if (!university_name || !university_code || !university_email || !admin_name || !admin_email || !admin_password) {
++      // Sanitize string inputs
++      const cleanName = sanitizeString(university_name);
++      const cleanCode = sanitizeString(university_code);
++      const cleanAdminName = sanitizeString(admin_name);
++
++      if (!cleanName || !cleanCode || !university_email || !cleanAdminName || !admin_email || !admin_password) {
+         return jsonResponse({ error: 'All university and primary administrator fields are required.' }, 400);
+       }
+       if (String(admin_password).length < 8) {
+         return jsonResponse({ error: 'Administrator password must be at least 8 characters.' }, 400);
+       }
+ 
+-      const codeUpper = String(university_code).trim().toUpperCase();
++      const codeUpper = cleanCode.trim().toUpperCase();
+       const slug = slugify(codeUpper);
+ 
+       const { data: uniRow, error: uniErr } = await adminClient
+@@ -112,7 +173,7 @@ Deno.serve(async (req) => {
+       const { data: authRes, error: authErr } = await adminClient.auth.admin.createUser({
+         email: String(admin_email).trim().toLowerCase(),
+         password: admin_password,
+-        email_confirm: true,
++        email_confirm: false,
+         user_metadata: { full_name: admin_name, phone: university_phone || null },
+         app_metadata: { role: 'admin', university_id: uniRow.id },
+       });
+@@ -123,19 +184,30 @@ Deno.serve(async (req) => {
+       }
+ 
+       const adminId = authRes.user.id;
+-      await adminClient.from('profiles').upsert({
++      const { error: profileErr } = await adminClient.from('profiles').upsert({
+         id: adminId,
+-        full_name: admin_name,
++        full_name: cleanAdminName,
+         email: String(admin_email).trim().toLowerCase(),
+-        phone: university_phone || null,
++        phone: sanitizeString(university_phone) || null,
+         university_id: uniRow.id,
+-        is_active: true,
++        is_active: false,
+       });
++      if (profileErr) {
++        console.error('Profile upsert failed for registered university admin:', profileErr.message);
++        await adminClient.auth.admin.deleteUser(adminId).catch(() => {});
++        await adminClient.from('universities').delete().eq('id', uniRow.id).catch(() => {});
++        return jsonResponse({ error: 'Unable to create administrator profile.' }, 400);
++      }
+ 
+-      await adminClient.from('user_roles').upsert(
++      const { error: roleErr } = await adminClient.from('user_roles').upsert(
+         { user_id: adminId, role: 'admin', university_id: uniRow.id, is_primary: true },
+         { onConflict: 'user_id,role' }
+       );
++      if (roleErr) {
++        await adminClient.auth.admin.deleteUser(adminId);
++        await adminClient.from('universities').delete().eq('id', uniRow.id);
++        return jsonResponse({ error: roleErr.message }, 400);
++      }
+ 
+       return jsonResponse({ university: uniRow, admin_user_id: adminId }, 201);
+     }
+@@ -296,7 +368,7 @@ Deno.serve(async (req) => {
+ 
+       const userId = created.user.id;
+ 
+-      await adminClient.from('profiles').upsert({
++      const { error: profileErr } = await adminClient.from('profiles').upsert({
+         id: userId,
+         full_name,
+         email: String(email).trim().toLowerCase(),
+@@ -304,8 +376,12 @@ Deno.serve(async (req) => {
+         university_id: targetUniversityId,
+         is_active: true,
+       });
++      if (profileErr) {
++        await adminClient.auth.admin.deleteUser(userId);
++        return jsonResponse({ error: profileErr.message }, 400);
++      }
+ 
+-      await adminClient.from('user_roles').upsert(
++      const { error: roleErr } = await adminClient.from('user_roles').upsert(
+         {
+           user_id: userId,
+           role,
+@@ -316,10 +392,14 @@ Deno.serve(async (req) => {
+         },
+         { onConflict: 'user_id,role' }
+       );
++      if (roleErr) {
++        await adminClient.auth.admin.deleteUser(userId);
++        return jsonResponse({ error: roleErr.message }, 400);
++      }
+ 
+       if ((role === 'faculty' || role === 'hod') && department_id && targetUniversityId) {
+         const empCode = extra.employee_code || `FAC-${Date.now().toString().slice(-6)}`;
+-        await adminClient.from('faculty').insert({
++        const { error: facultyErr } = await adminClient.from('faculty').insert({
+           university_id: targetUniversityId,
+           profile_id: userId,
+           employee_code: empCode,
+@@ -327,8 +407,12 @@ Deno.serve(async (req) => {
+           designation: extra.designation || (role === 'hod' ? 'Head of Department' : 'Assistant Professor'),
+           qualification: extra.qualification || null,
+         });
++        if (facultyErr) {
++          await adminClient.auth.admin.deleteUser(userId);
++          return jsonResponse({ error: facultyErr.message }, 400);
++        }
+       } else if (role === 'student' && extra.department_id && extra.course_id && targetUniversityId) {
+-        await adminClient.from('students').insert({
++        const { error: studentErr } = await adminClient.from('students').insert({
+           university_id: targetUniversityId,
+           profile_id: userId,
+           student_code: extra.student_code || `STU-${Date.now().toString().slice(-6)}`,
+@@ -341,13 +425,21 @@ Deno.serve(async (req) => {
+           section: extra.section || 'A',
+           batch: extra.batch || null,
+         });
++        if (studentErr) {
++          await adminClient.auth.admin.deleteUser(userId);
++          return jsonResponse({ error: studentErr.message }, 400);
++        }
+       } else if (role === 'parent' && targetUniversityId) {
+-        await adminClient.from('parents').insert({
++        const { error: parentErr } = await adminClient.from('parents').insert({
+           university_id: targetUniversityId,
+           profile_id: userId,
+           occupation: extra.occupation || null,
+           emergency_contact: phone || null,
+         });
++        if (parentErr) {
++          await adminClient.auth.admin.deleteUser(userId);
++          return jsonResponse({ error: parentErr.message }, 400);
++        }
+       }
+ 
+       await adminClient.from('audit_logs').insert({
+diff --git a/supabase/migrations/20261201001000_storage_buckets_and_policies.sql b/supabase/migrations/20261201001000_storage_buckets_and_policies.sql
+index d58f041..48c4f85 100644
+--- a/supabase/migrations/20261201001000_storage_buckets_and_policies.sql
++++ b/supabase/migrations/20261201001000_storage_buckets_and_policies.sql
+@@ -25,11 +25,7 @@ on conflict (id) do update
+ 
+ -- Helper RLS policies on storage.objects (SELECT + INSERT + UPDATE + DELETE)
+ 
+--- 1. Staff & Admin broad access to operational buckets (not unrestricted to students)
+-create policy storage_admin_all on storage.objects
+-  for all to authenticated
+-  using ((select private.is_admin_or_super()))
+-  with check ((select private.is_admin_or_super()));
++-- 1. Tenant-scoped storage access is implemented below. No role-only global policy.
+ 
+ -- 2. Public Online Admission uploads (insert into admission-documents only)
+ create policy storage_anon_admission_upload on storage.objects
+diff --git a/vite.config.js b/vite.config.js
+index c277422..ec51a13 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -13,11 +13,17 @@ export default defineConfig({
+   build: {
+     target: 'es2022',
+     sourcemap: false,
+-    chunkSizeWarningLimit: 950,
++    // Enable CSS code splitting for faster initial load
++    cssCodeSplit: true,
++    // Reduce chunk size warning limit to encourage smaller bundles
++    chunkSizeWarningLimit: 500,
++    // Enable minify options for smaller output
++    minify: 'esbuild',
+     rollupOptions: {
+       output: {
+         manualChunks(id) {
+           if (!id.includes('node_modules')) return;
++          // Group vendor dependencies by functionality
+           if (id.includes('react-router') || id.includes('react-dom') || id.includes(`${path.sep}react${path.sep}`)) {
+             return 'vendor-react';
+           }
+@@ -27,8 +33,32 @@ export default defineConfig({
+           if (id.includes('@tanstack')) return 'vendor-tables';
+           if (id.includes('jspdf')) return 'vendor-pdf';
+           if (id.includes('exceljs')) return 'vendor-excel';
++          // Common utilities
++          if (id.includes('lucide-react') || id.includes('clsx') || id.includes('zod')) {
++            return 'vendor-utils';
++          }
+         },
++        // Optimize chunk naming
++        chunkFileNames: 'assets/[name]-[hash].js',
++        entryFileNames: 'assets/[name]-[hash].js',
++        assetFileNames: 'assets/[name].[hash].[ext]',
+       },
+     },
++    // Enable treeshaking for smaller bundles
++    treeshake: true,
++  },
++  // Optimize for development
++  server: {
++    // Enable host for network access (useful for mobile testing)
++    host: process.env.VITE_HOST === 'true',
++    // Reduce memory pressure
++    fs: {
++      allow: ['..'],
++    },
++  },
++  // Optimize dependencies
++  optimizeDeps: {
++    // Pre-bundle heavy dependencies
++    include: ['@supabase/supabase-js', 'react-router-dom', 'recharts'],
+   },
+ });

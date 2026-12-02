@@ -21,10 +21,6 @@ const REPORT_CATALOG = [
   { id: 'financial', label: 'Financial Collections & Fee Ledger Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT] },
   { id: 'departments', label: 'Department Summary Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD] },
   { id: 'admissions', label: 'Admissions Pipeline Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD] },
-  { id: 'placements', label: 'Placement & Applications Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD] },
-  { id: 'library', label: 'Library Circulation & Fines Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.LIBRARIAN] },
-  { id: 'transport', label: 'Transport Allocations Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT] },
-  { id: 'hostel', label: 'Hostel Occupancy & Fees Report', roles: [ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT] },
 ];
 
 export function ReportsPage() {
@@ -117,29 +113,6 @@ export function ReportsPage() {
         const st = {};
         (data || []).forEach((a) => { st[a.status] = (st[a.status] || 0) + 1; });
         chart = Object.entries(st).map(([label, value]) => ({ label, value }));
-      } else if (reportId === 'placements') {
-        const { data, error } = await supabase.from('job_applications').select('status, applied_at, student:students(student_code), drive:placement_drives(job_title, company:companies(name))');
-        if (error) throw error;
-        cols = ['Student ID', 'Company', 'Role', 'Status', 'Applied'];
-        formattedRows = (data || []).map((p) => [p.student?.student_code || '—', p.drive?.company?.name || '—', p.drive?.job_title || '—', p.status, formatDate(p.applied_at)]);
-      } else if (reportId === 'library') {
-        const { data, error } = await applyDateFilter(
-          supabase.from('book_transactions').select('issued_at, due_at, fine_amount, status, book:books(title), borrower:profiles!book_transactions_borrower_profile_id_fkey(full_name)'),
-          'issued_at'
-        );
-        if (error) throw error;
-        cols = ['Book', 'Borrower', 'Issued', 'Due', 'Fine', 'Status'];
-        formattedRows = (data || []).map((b) => [b.book?.title || '—', b.borrower?.full_name || '—', formatDate(b.issued_at), formatDate(b.due_at), formatCurrency(b.fine_amount), b.status]);
-      } else if (reportId === 'transport') {
-        const { data, error } = await supabase.from('student_transport').select('fee_amount, payment_status, status, student:students(student_code), route:transport_routes(route_name)');
-        if (error) throw error;
-        cols = ['Student ID', 'Route', 'Fee', 'Payment', 'Status'];
-        formattedRows = (data || []).map((t) => [t.student?.student_code || '—', t.route?.route_name || '—', formatCurrency(t.fee_amount), t.payment_status, t.status]);
-      } else if (reportId === 'hostel') {
-        const { data, error } = await supabase.from('hostel_allocations').select('fee_amount, payment_status, status, student:students(student_code), hostel:hostels(name), room:hostel_rooms(room_number)');
-        if (error) throw error;
-        cols = ['Student ID', 'Hostel', 'Room', 'Fee', 'Payment', 'Status'];
-        formattedRows = (data || []).map((h) => [h.student?.student_code || '—', h.hostel?.name || '—', h.room?.room_number || '—', formatCurrency(h.fee_amount), h.payment_status, h.status]);
       }
 
       setColumns(cols);

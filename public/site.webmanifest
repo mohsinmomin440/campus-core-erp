@@ -1,0 +1,22 @@
+{
+  "name": "CampusCore ERP — College & University Management System",
+  "short_name": "CampusCore ERP",
+  "description": "Multi-university College ERP platform for Academics, Admissions, Attendance, Examinations, Results, Fees, Scholarships, Timetable, and Analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

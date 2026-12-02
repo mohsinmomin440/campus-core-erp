@@ -73,18 +73,22 @@ const srcFiles = walkJs(SRC_DIR);
 const leakedServiceKey = srcFiles.filter((f) => /service_role/i.test(fs.readFileSync(f, 'utf8')));
 check(leakedServiceKey.length === 0, 'Zero service_role key references in frontend src/');
 
-// 5. Check all 28 module routes exist in App.jsx
+// 5. Check core routes exist and removed modules are no longer routed
 const appJsx = fs.readFileSync(path.join(SRC_DIR, 'App.jsx'), 'utf8');
 const requiredRoutes = [
   '/universities', '/register-university', '/dashboard', '/students', '/faculty', '/departments', '/courses', '/admissions',
   '/apply', '/attendance', '/faculty-attendance', '/examinations', '/results',
-  '/fees', '/scholarships', '/lms', '/assignments', '/quizzes', '/timetable',
-  '/library', '/transport', '/hostel', '/placements', '/events', '/notices',
-  '/notifications', '/complaints', '/parent-portal', '/reports', '/settings',
+  '/fees', '/scholarships', '/timetable', '/notices', '/notifications', '/reports', '/settings',
   '/audit-logs', '/users',
 ];
 const missingRoutes = requiredRoutes.filter((r) => !appJsx.includes(`path="${r}"`));
-check(missingRoutes.length === 0, `All ${requiredRoutes.length} ERP routes wired in App.jsx (missing: ${missingRoutes.join(', ') || 'none'})`);
+check(missingRoutes.length === 0, `All ${requiredRoutes.length} core routes wired in App.jsx (missing: ${missingRoutes.join(', ') || 'none'})`);
+const removedRoutes = [
+  '/placements', '/events', '/hostel', '/transport', '/library',
+  '/lms', '/assignments', '/quizzes', '/parent-portal', '/complaints',
+];
+const activeRemovedRoutes = removedRoutes.filter((r) => appJsx.includes(`path="${r}"`));
+check(activeRemovedRoutes.length === 0, `Removed module routes are unavailable (found: ${activeRemovedRoutes.join(', ') || 'none'})`);
 
 // 6. Check Cloudflare SPA fallback file exists
 check(fs.existsSync(path.join(ROOT, 'public', '_redirects')), 'Cloudflare Pages SPA fallback public/_redirects exists');

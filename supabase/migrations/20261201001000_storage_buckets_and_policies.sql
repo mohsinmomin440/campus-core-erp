@@ -25,11 +25,7 @@ on conflict (id) do update
 
 -- Helper RLS policies on storage.objects (SELECT + INSERT + UPDATE + DELETE)
 
--- 1. Staff & Admin broad access to operational buckets (not unrestricted to students)
-create policy storage_admin_all on storage.objects
-  for all to authenticated
-  using ((select private.is_admin_or_super()))
-  with check ((select private.is_admin_or_super()));
+-- 1. Tenant-scoped storage access is implemented below. No role-only global policy.
 
 -- 2. Public Online Admission uploads (insert into admission-documents only)
 create policy storage_anon_admission_upload on storage.objects

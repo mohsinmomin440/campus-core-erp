@@ -25,19 +25,9 @@ const ExaminationsPage = lazy(() => import('@/pages/examinations/ExaminationsPag
 const ResultsPage = lazy(() => import('@/pages/results/ResultsPage').then((m) => ({ default: m.ResultsPage })));
 const FeesPage = lazy(() => import('@/pages/fees/FeesPage').then((m) => ({ default: m.FeesPage })));
 const ScholarshipsPage = lazy(() => import('@/pages/scholarships/ScholarshipsPage').then((m) => ({ default: m.ScholarshipsPage })));
-const LmsPage = lazy(() => import('@/pages/lms/LmsPage').then((m) => ({ default: m.LmsPage })));
-const AssignmentsPage = lazy(() => import('@/pages/assignments/AssignmentsPage').then((m) => ({ default: m.AssignmentsPage })));
-const QuizzesPage = lazy(() => import('@/pages/quizzes/QuizzesPage').then((m) => ({ default: m.QuizzesPage })));
 const TimetablePage = lazy(() => import('@/pages/timetable/TimetablePage').then((m) => ({ default: m.TimetablePage })));
-const LibraryPage = lazy(() => import('@/pages/library/LibraryPage').then((m) => ({ default: m.LibraryPage })));
-const TransportPage = lazy(() => import('@/pages/transport/TransportPage').then((m) => ({ default: m.TransportPage })));
-const HostelPage = lazy(() => import('@/pages/hostel/HostelPage').then((m) => ({ default: m.HostelPage })));
-const PlacementsPage = lazy(() => import('@/pages/placements/PlacementsPage').then((m) => ({ default: m.PlacementsPage })));
-const EventsPage = lazy(() => import('@/pages/events/EventsPage').then((m) => ({ default: m.EventsPage })));
 const NoticesPage = lazy(() => import('@/pages/notices/NoticesPage').then((m) => ({ default: m.NoticesPage })));
 const NotificationsPage = lazy(() => import('@/pages/notifications/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
-const ComplaintsPage = lazy(() => import('@/pages/complaints/ComplaintsPage').then((m) => ({ default: m.ComplaintsPage })));
-const ParentPortalPage = lazy(() => import('@/pages/parent/ParentPortalPage').then((m) => ({ default: m.ParentPortalPage })));
 const ReportsPage = lazy(() => import('@/pages/reports/ReportsPage').then((m) => ({ default: m.ReportsPage })));
 const SettingsPage = lazy(() => import('@/pages/settings/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const AuditLogsPage = lazy(() => import('@/pages/audit/AuditLogsPage').then((m) => ({ default: m.AuditLogsPage })));
@@ -63,7 +53,6 @@ export function App() {
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/notices" element={<NoticesPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
-              <Route path="/complaints" element={<ComplaintsPage />} />
             </Route>
 
             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.ACCOUNTANT]} />}>
@@ -92,35 +81,17 @@ export function App() {
 
             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.FACULTY, ROLES.STUDENT]} />}>
               <Route path="/examinations" element={<ExaminationsPage />} />
-              <Route path="/lms" element={<LmsPage />} />
-              <Route path="/assignments" element={<AssignmentsPage />} />
-              <Route path="/quizzes" element={<QuizzesPage />} />
-              <Route path="/events" element={<EventsPage />} />
             </Route>
 
             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT, ROLES.PARENT]} />}>
               <Route path="/fees" element={<FeesPage />} />
-              <Route path="/transport" element={<TransportPage />} />
-              <Route path="/hostel" element={<HostelPage />} />
             </Route>
 
             <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.ACCOUNTANT, ROLES.STUDENT]} />}>
               <Route path="/scholarships" element={<ScholarshipsPage />} />
             </Route>
 
-            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.LIBRARIAN, ROLES.FACULTY, ROLES.STUDENT]} />}>
-              <Route path="/library" element={<LibraryPage />} />
-            </Route>
-
-            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.STUDENT]} />}>
-              <Route path="/placements" element={<PlacementsPage />} />
-            </Route>
-
-            <Route element={<RoleRoute allowedRoles={[ROLES.PARENT, ROLES.SUPER_ADMIN, ROLES.ADMIN]} />}>
-              <Route path="/parent-portal" element={<ParentPortalPage />} />
-            </Route>
-
-            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT, ROLES.LIBRARIAN]} />}>
+            <Route element={<RoleRoute allowedRoles={[ROLES.SUPER_ADMIN, ROLES.ADMIN, ROLES.HOD, ROLES.ACCOUNTANT]} />}>
               <Route path="/reports" element={<ReportsPage />} />
             </Route>
 

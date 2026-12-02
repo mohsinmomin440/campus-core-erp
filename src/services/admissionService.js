@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabaseClient';
 import { invokeAdminFunction } from '@/services/studentService';
+import { sanitizeErrorMessage } from '@/utils/formatters';
 
 export async function submitPublicAdmission(payload, uploadedDocPaths = []) {
   const applicationNo = `ADM-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 89999)}`;
@@ -27,7 +28,7 @@ export async function submitPublicAdmission(payload, uploadedDocPaths = []) {
     .select()
     .single();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to submit admission. Please try again.'));
 
   if (uploadedDocPaths.length > 0) {
     await supabase.from('student_documents').insert(
@@ -62,7 +63,7 @@ export async function listAdmissions({ from = 0, to = 14, status = '', search = 
   }
 
   const { data, count, error } = await q;
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to load admissions.'));
   return { data: data || [], count: count || 0 };
 }
 
@@ -73,7 +74,7 @@ export async function updateAdmissionReview(id, updates) {
     .eq('id', id)
     .select()
     .single();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error(sanitizeErrorMessage(error, 'Unable to update admission review.'));
   return data;
 }
 

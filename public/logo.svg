@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cc-grad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#cc-grad)" />
+  <path
+    d="M64 26L22 46L64 66L106 46L64 26Z"
+    fill="#FFFFFF"
+    fill-opacity="0.96"
+  />
+  <path
+    d="M38 56V78C38 87.941 49.641 96 64 96C78.359 96 90 87.941 90 78V56L64 68.5L38 56Z"
+    fill="#FFFFFF"
+    fill-opacity="0.88"
+  />
+  <path
+    d="M100 50V82"
+    stroke="#E0F2FE"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+  <circle cx="100" cy="86" r="5" fill="#FDE047" />
+</svg>

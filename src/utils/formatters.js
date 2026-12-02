@@ -64,3 +64,19 @@ export function getInitials(name) {
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
+
+/**
+ * Sanitizes error messages to prevent leaking internal details to users.
+ * In production, specific errors are replaced with generic messages.
+ */
+export function sanitizeErrorMessage(error, defaultMessage = 'An error occurred. Please try again.') {
+  if (!error) return defaultMessage;
+
+  // In development, show more details
+  if (import.meta.env.DEV) {
+    return typeof error === 'string' ? error : error.message || defaultMessage;
+  }
+
+  // In production, return generic message
+  return defaultMessage;
+}

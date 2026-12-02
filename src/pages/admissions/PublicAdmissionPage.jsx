@@ -65,6 +65,7 @@ export function PublicAdmissionPage() {
       setYears([]);
       return;
     }
+    let active = true;
     setValue('department_id', '');
     setValue('course_id', '');
     setValue('academic_year_id', '');
@@ -74,13 +75,20 @@ export function PublicAdmissionPage() {
       listCourses({ universityId: selectedUniversityId }),
       listAcademicYears({ universityId: selectedUniversityId }),
     ]).then(([d, c, y]) => {
+      if (!active) return;
       setDepartments(d);
       setCourses(c);
       setYears(y);
       const currYear = y.find((yr) => yr.is_current) || y[0];
       if (currYear) setValue('academic_year_id', currYear.id);
+    }).catch((err) => {
+      if (!active) return;
+      toast.error(err?.message || 'Unable to load admission options.');
     });
-  }, [selectedUniversityId, setValue]);
+    return () => {
+      active = false;
+    };
+  }, [selectedUniversityId, setValue, toast]);
 
   const onSubmit = async (values) => {
     try {
@@ -89,6 +97,7 @@ export function PublicAdmissionPage() {
         const path = await uploadToBucket({
           bucket: STORAGE_BUCKETS.ADMISSION_DOCUMENTS,
           folder: 'public-applicants',
+          universityId: values.university_id,
           file: marksheetFile,
         });
         docs.push({

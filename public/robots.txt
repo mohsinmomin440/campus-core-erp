@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+Allow: /login
+Allow: /apply
+Allow: /register-university
+
+Disallow: /dashboard
+Disallow: /students
+Disallow: /faculty
+Disallow: /departments
+Disallow: /courses
+Disallow: /admissions
+Disallow: /timetable
+Disallow: /attendance
+Disallow: /faculty-attendance
+Disallow: /examinations
+Disallow: /results
+Disallow: /fees
+Disallow: /scholarships
+Disallow: /notices
+Disallow: /notifications
+Disallow: /reports
+Disallow: /users
+Disallow: /settings
+Disallow: /audit-logs
+Disallow: /universities
+Disallow: /profile
+
+Sitemap: https://campuscore-erp-peach.vercel.app/sitemap.xml

@@ -52,6 +52,7 @@ export function StudentAttendancePage() {
   const [qrTokenInput, setQrTokenInput] = useState('');
   const [scannerActive, setScannerActive] = useState(false);
   const scannerRef = useRef(null);
+  const scannerStartTimerRef = useRef(null);
 
   const [historyRows, setHistoryRows] = useState([]);
   const [loadingHistory, setLoadingHistory] = useState(false);
@@ -248,7 +249,7 @@ export function StudentAttendancePage() {
 
   const startCameraScanner = async () => {
     setScannerActive(true);
-    setTimeout(async () => {
+    scannerStartTimerRef.current = setTimeout(async () => {
       try {
         const html5Qr = new Html5Qrcode('cc-qr-reader');
         scannerRef.current = html5Qr;
@@ -270,6 +271,10 @@ export function StudentAttendancePage() {
   };
 
   const stopCameraScanner = async () => {
+    if (scannerStartTimerRef.current) {
+      clearTimeout(scannerStartTimerRef.current);
+      scannerStartTimerRef.current = null;
+    }
     try {
       if (scannerRef.current) await scannerRef.current.stop();
     } catch {
@@ -277,6 +282,16 @@ export function StudentAttendancePage() {
     }
     setScannerActive(false);
   };
+
+  useEffect(() => {
+    return () => {
+      if (scannerStartTimerRef.current) clearTimeout(scannerStartTimerRef.current);
+      if (scannerRef.current) {
+        scannerRef.current.stop().catch(() => {});
+        scannerRef.current.clear().catch(() => {});
+      }
+    };
+  }, []);
 
   const studentPercentages = useMemo(() => {
     const map = {};
